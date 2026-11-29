@@ -1,0 +1,299 @@
+{
+ "meta": {
+  "name": "Aruma Zahid",
+  "title": "AI Video Creator",
+  "description": "Aruma Zahid, AI Video Creator: AI advertisements, cinematic videos and promotional films."
+ },
+ "automationUrl": "https://arumazahid.vercel.app/",
+ "theme": {
+  "bg": "#07040a",
+  "bg2": "#16070d",
+  "text": "#f7f0ea",
+  "muted": "#bcaaa4",
+  "accent": "#ff3b3b",
+  "accent2": "#ff9340",
+  "accent3": "#ffd9b0",
+  "cool": "#8b6bff",
+  "gradient": "linear-gradient(120deg, #ff3b3b, #ff9340)",
+  "heroImage": "",
+  "heroVideo": ""
+ },
+ "anim": {
+  "loader": true,
+  "particles": true,
+  "tilt": true,
+  "parallax": true,
+  "ring": true,
+  "hoverPreview": true,
+  "intensity": "medium",
+  "ringSpeed": 10
+ },
+ "hero": {
+  "eyebrow": "AI VIDEO CREATOR",
+  "headline": "I turn ideas into *cinematic* AI videos.",
+  "sub": "AI advertisements, cinematic films and promotional videos, from the first idea to the final cut.",
+  "cta1": "Explore my work",
+  "cta2": "Hire me",
+  "badges": [
+   "AI Ads",
+   "Cinematic",
+   "Promos",
+   "Creatives"
+  ]
+ },
+ "sections": [
+  {
+   "id": "hero",
+   "visible": true,
+   "nav": "",
+   "kicker": "",
+   "title": "",
+   "sub": ""
+  },
+  {
+   "id": "featured",
+   "visible": true,
+   "nav": "Featured",
+   "kicker": "FEATURED",
+   "title": "Fresh from the *studio*",
+   "sub": "A rotating look at my best recent work. Drag, or press a card to play."
+  },
+  {
+   "id": "work",
+   "visible": true,
+   "nav": "Work",
+   "kicker": "PORTFOLIO",
+   "title": "Selected *videos*",
+   "sub": "AI advertisements, cinematic videos, promos and creative projects."
+  },
+  {
+   "id": "creatives",
+   "visible": true,
+   "nav": "Creatives",
+   "kicker": "CREATIVES",
+   "title": "AI *creatives* & thumbnails",
+   "sub": "Images and visuals made for campaigns and channels."
+  },
+  {
+   "id": "services",
+   "visible": true,
+   "nav": "Services",
+   "kicker": "SERVICES",
+   "title": "What I *make*",
+   "sub": "Everything a brand or creator needs to put a video out."
+  },
+  {
+   "id": "channels",
+   "visible": true,
+   "nav": "Channels",
+   "kicker": "CHANNELS",
+   "title": "Watch more on my *channels*",
+   "sub": "New videos are posted here first."
+  },
+  {
+   "id": "about",
+   "visible": true,
+   "nav": "About",
+   "kicker": "ABOUT",
+   "title": "The person behind the *videos*",
+   "sub": ""
+  },
+  {
+   "id": "contact",
+   "visible": true,
+   "nav": "Contact",
+   "kicker": "CONTACT",
+   "title": "Let’s make something *worth watching*",
+   "sub": "Tell me about your idea. I reply fast."
+  }
+ ],
+ "categories": [
+  "AI Ads",
+  "Cinematic",
+  "Promo",
+  "Creative"
+ ],
+ "projects": [
+  {
+   "id": "p1",
+   "title": "AI Advertisement 01",
+   "category": "AI Ads",
+   "desc": "Replace this text, the thumbnail and the video from the admin panel.",
+   "thumb": "",
+   "video": "",
+   "featured": true,
+   "visible": true
+  },
+  {
+   "id": "p2",
+   "title": "Cinematic Short 01",
+   "category": "Cinematic",
+   "desc": "Replace this text, the thumbnail and the video from the admin panel.",
+   "thumb": "",
+   "video": "",
+   "featured": true,
+   "visible": true
+  },
+  {
+   "id": "p3",
+   "title": "Promo Video 01",
+   "category": "Promo",
+   "desc": "Replace this text, the thumbnail and the video from the admin panel.",
+   "thumb": "",
+   "video": "",
+   "featured": true,
+   "visible": true
+  },
+  {
+   "id": "p4",
+   "title": "Creative Concept 01",
+   "category": "Creative",
+   "desc": "Replace this text, the thumbnail and the video from the admin panel.",
+   "thumb": "",
+   "video": "",
+   "featured": true,
+   "visible": true
+  },
+  {
+   "id": "p5",
+   "title": "AI Advertisement 02",
+   "category": "AI Ads",
+   "desc": "Replace this text, the thumbnail and the video from the admin panel.",
+   "thumb": "",
+   "video": "",
+   "featured": true,
+   "visible": true
+  },
+  {
+   "id": "p6",
+   "title": "Cinematic Short 02",
+   "category": "Cinematic",
+   "desc": "Replace this text, the thumbnail and the video from the admin panel.",
+   "thumb": "",
+   "video": "",
+   "featured": false,
+   "visible": true
+  },
+  {
+   "id": "p7",
+   "title": "Promo Video 02",
+   "category": "Promo",
+   "desc": "Replace this text, the thumbnail and the video from the admin panel.",
+   "thumb": "",
+   "video": "",
+   "featured": false,
+   "visible": true
+  },
+  {
+   "id": "p8",
+   "title": "Creative Concept 02",
+   "category": "Creative",
+   "desc": "Replace this text, the thumbnail and the video from the admin panel.",
+   "thumb": "",
+   "video": "",
+   "featured": false,
+   "visible": true
+  }
+ ],
+ "creatives": [
+  {
+   "id": "c1",
+   "title": "Creative 1",
+   "image": ""
+  },
+  {
+   "id": "c2",
+   "title": "Creative 2",
+   "image": ""
+  },
+  {
+   "id": "c3",
+   "title": "Creative 3",
+   "image": ""
+  },
+  {
+   "id": "c4",
+   "title": "Creative 4",
+   "image": ""
+  },
+  {
+   "id": "c5",
+   "title": "Creative 5",
+   "image": ""
+  },
+  {
+   "id": "c6",
+   "title": "Creative 6",
+   "image": ""
+  }
+ ],
+ "services": [
+  {
+   "title": "AI video advertisements",
+   "text": "Short, sharp ads made with AI visuals, voice and music."
+  },
+  {
+   "title": "Cinematic videos",
+   "text": "Story-led films with lighting, motion and sound that feel finished."
+  },
+  {
+   "title": "Promotional videos",
+   "text": "Product, brand and launch videos that explain fast and look premium."
+  },
+  {
+   "title": "Creatives and thumbnails",
+   "text": "AI images, posters and thumbnails that stop the scroll."
+  }
+ ],
+ "channels": [
+  {
+   "name": "Channel one",
+   "handle": "@yourchannel",
+   "url": "",
+   "desc": "Add the link in the admin panel."
+  },
+  {
+   "name": "Channel two",
+   "handle": "@yourchannel2",
+   "url": "",
+   "desc": "Add the link in the admin panel."
+  }
+ ],
+ "about": {
+  "title": "Hi, I’m Aruma.",
+  "paragraphs": [
+   "I make AI videos, from ads to cinematic films.",
+   "Add a few lines about your work and how you like to collaborate."
+  ],
+  "image": "",
+  "stats": [
+   {
+    "value": "—",
+    "label": "Videos made"
+   },
+   {
+    "value": "2",
+    "label": "Channels"
+   },
+   {
+    "value": "4",
+    "label": "Video styles"
+   }
+  ]
+ },
+ "contact": {
+  "email": "arumazahid@gmail.com",
+  "whatsapp": "",
+  "phone": "",
+  "location": "Pakistan",
+  "text": "Available for AI video projects."
+ },
+ "social": {
+  "youtube": "https://www.youtube.com/@arunoxx",
+  "instagram": "",
+  "tiktok": "",
+  "linkedin": "https://www.linkedin.com/in/aruma-zahid-235a31437/",
+  "facebook": "",
+  "x": ""
+ }
+}

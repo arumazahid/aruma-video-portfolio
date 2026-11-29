@@ -1,0 +1,26 @@
+@font-face{font-family:'Barlow Condensed';font-weight:800;font-display:swap;src:url(fonts/barlow-condensed-800.woff) format('woff')}
+@font-face{font-family:'Manrope';font-weight:500;font-display:swap;src:url(fonts/manrope-500.woff) format('woff')}
+@font-face{font-family:'Manrope';font-weight:700;font-display:swap;src:url(fonts/manrope-700.woff) format('woff')}
+*{box-sizing:border-box;margin:0}body{min-height:100vh;display:flex;flex-direction:column;background:#05030a;color:#f6efe9;font:500 16px/1.6 Manrope,system-ui,Arial,sans-serif;overflow-x:hidden}
+.gl{position:fixed;z-index:-1;border-radius:50%;filter:blur(100px);opacity:.4}.g1{width:55vmax;height:55vmax;left:-15vmax;top:-18vmax;background:#1d4a9a;animation:d1 24s ease-in-out infinite alternate}.g2{width:55vmax;height:55vmax;right:-15vmax;bottom:-20vmax;background:#ff3b3b;animation:d2 28s ease-in-out infinite alternate}
+@keyframes d1{to{transform:translate(12vmax,8vmax)}}@keyframes d2{to{transform:translate(-10vmax,-8vmax)}}
+#fx{position:fixed;inset:0;z-index:-1;width:100%;height:100%}
+header{text-align:center;padding:clamp(30px,6vh,60px) 20px 6px}header b{font:700 13px/1 Manrope,Arial,sans-serif;letter-spacing:.32em;color:#ffd9b0;animation:up 1s both}
+h1{font:800 clamp(44px,7vw,92px)/.98 'Barlow Condensed','Arial Narrow',Impact,sans-serif;text-transform:uppercase;margin-top:16px}
+.ln{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.06em}.ln>span{display:inline-block;animation:rise 1s .15s cubic-bezier(.2,.8,.2,1) both}.ln+.ln>span{animation-delay:.3s}
+h1 em{font-style:normal;background:linear-gradient(120deg,#ff5c3b,#ffb347);-webkit-background-clip:text;background-clip:text;color:transparent}
+header p{margin-top:12px;color:#b9aaa4;animation:up 1s .5s both}
+@keyframes rise{from{transform:translateY(105%)}}@keyframes up{from{opacity:0;transform:translateY(14px)}}
+.pick{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:26px clamp(16px,4vw,60px) 50px;max-width:1440px;width:100%;margin:0 auto}
+.card{--ac:#d9b66e;position:relative;display:flex;flex-direction:column;justify-content:flex-end;gap:16px;min-height:min(520px,62vh);padding:clamp(24px,3.4vw,44px);border-radius:30px;color:inherit;text-decoration:none;overflow:hidden;isolation:isolate;border:1px solid color-mix(in srgb,var(--ac) 35%,transparent);background:#08101f;transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s,border-color .5s;animation:up 1s .6s both}
+.card.vid{--ac:#ff6a4a;background:#12060b;animation-delay:.75s}
+.mesh{position:absolute;inset:-20%;z-index:-1;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.auto .mesh{background:radial-gradient(circle at 78% 18%,#d9b66e55,transparent 45%),radial-gradient(circle at 12% 95%,#2a63c999,transparent 55%)}
+.vid .mesh{background:radial-gradient(circle at 78% 18%,#ff6a4a66,transparent 45%),radial-gradient(circle at 12% 95%,#8b4bff77,transparent 55%),radial-gradient(circle at 60% 70%,#ff2e63449,transparent 40%)}
+.card:hover,.card:focus-visible{transform:translateY(-8px);border-color:var(--ac);box-shadow:0 40px 90px -30px var(--ac);outline:none}.card:hover .mesh{transform:scale(1.12) rotate(2deg)}
+.tag{font:700 12px/1 Manrope,Arial,sans-serif;letter-spacing:.24em;color:var(--ac)}
+.card h2{font:800 clamp(42px,5vw,76px)/.96 'Barlow Condensed','Arial Narrow',Impact,sans-serif}.card p{color:#cdc2bd;max-width:46ch}
+ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px}li{font:700 12px/1 Manrope,Arial,sans-serif;padding:9px 13px;border-radius:99px;border:1px solid color-mix(in srgb,var(--ac) 45%,transparent);color:#f0e8e0;background:#ffffff08}
+.go{align-self:flex-start;display:inline-flex;gap:12px;align-items:center;font:700 13px/1 Manrope,Arial,sans-serif;letter-spacing:.16em;padding:16px 24px;border-radius:14px;background:var(--ac);color:#12080a;transition:gap .3s,box-shadow .3s}.go i{font-style:normal}.card:hover .go{gap:20px;box-shadow:0 0 40px -4px var(--ac)}
+@media(max-width:860px){.pick{grid-template-columns:1fr}.card{min-height:360px}}
+@media(prefers-reduced-motion:reduce){.gl,.ln>span,header b,header p,.card{animation:none}.card,.mesh,.go{transition:none}}
