@@ -1,8 +1,10 @@
 /* Gateway: links come from the admin panel (automationUrl). Light particles. */
 (function () {
-  fetch('/api/content', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null).then(c => {
-    var u = c && c.automationUrl, a = document.getElementById('a-auto');
-    a.href = /^https?:\/\//i.test(u || '') ? u : 'https://arumazahid.vercel.app/';
+  var AUTOMATION = 'https://aruma-ai-automation.vercel.app/';   /* fallback if the admin panel has no address saved */
+  function safe(u) { try { var x = new URL(u); return /^https?:$/.test(x.protocol) && x.host !== location.host ? x.href : ''; } catch (e) { return ''; } }   /* never link the gateway to itself */
+  var a = document.getElementById('a-auto'); a.href = AUTOMATION;
+  fetch('/api/content?v=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }).then(function (c) {
+    var u = safe(c && c.automationUrl); if (u) a.href = u;
   });
   var cv = document.getElementById('fx'), x = cv.getContext('2d');
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;

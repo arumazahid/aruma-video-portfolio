@@ -24,7 +24,7 @@ Your **AI Automation portfolio is NOT in this package** and is not touched. This
 Until Redis is connected, the site shows the starter content and Save will say storage is not connected. Until Blob is connected, upload shows a message and you can still paste picture links.
 
 ## Switching between portfolios
-* The gateway card "AI Automation" and the "AI Automation" button inside the video site go to `https://arumazahid.vercel.app/` until you change it in **Admin → Contact & social → Address of your AI Automation portfolio**.
+* The gateway card "AI Automation" and the "AI Automation" button inside the video site go to `https://aruma-ai-automation.vercel.app/` until you change it in **Admin → Contact & social → Address of your AI Automation portfolio**.
 * To make the gateway the first page clients see, add your main domain to THIS project (Vercel → Settings → Domains). Your existing portfolio keeps its own address.
 * Optional: `switch-snippet.html` is a small button you can paste into your existing portfolio to link back to the gateway.
 
