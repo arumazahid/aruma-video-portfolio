@@ -6,15 +6,15 @@
  },
  "automationUrl": "https://aruma-ai-automation.vercel.app/",
  "theme": {
-  "bg": "#07040a",
-  "bg2": "#16070d",
-  "text": "#f7f0ea",
-  "muted": "#bcaaa4",
-  "accent": "#ff3b3b",
-  "accent2": "#ff9340",
-  "accent3": "#ffd9b0",
+  "bg": "#fbf5ef",
+  "bg2": "#ffe6d6",
+  "text": "#1c1015",
+  "muted": "#6c5a5c",
+  "accent": "#e63946",
+  "accent2": "#ff8a3d",
+  "accent3": "#c2410c",
   "cool": "#8b6bff",
-  "gradient": "linear-gradient(120deg, #ff3b3b, #ff9340)",
+  "gradient": "linear-gradient(120deg, #e63946, #ff8a3d)",
   "heroImage": "",
   "heroVideo": ""
  },
@@ -61,10 +61,18 @@
   {
    "id": "work",
    "visible": true,
-   "nav": "Work",
-   "kicker": "PORTFOLIO",
-   "title": "Selected *videos*",
-   "sub": "AI advertisements, cinematic videos, promos and creative projects."
+   "nav": "Videos",
+   "kicker": "VIDEOS",
+   "title": "Long *videos*",
+   "sub": "Promotional, explainer and fashion videos in full 16:9."
+  },
+  {
+   "id": "shorts",
+   "visible": true,
+   "nav": "Shorts",
+   "kicker": "SHORTS",
+   "title": "Quick *shorts*",
+   "sub": "Vertical videos made for Reels, TikTok and YouTube Shorts."
   },
   {
    "id": "creatives",
@@ -109,86 +117,129 @@
  ],
  "categories": [
   "AI Ads",
-  "Cinematic",
   "Promo",
+  "Explainer",
+  "Fashion",
+  "Cinematic",
   "Creative"
  ],
  "projects": [
   {
-   "id": "p1",
-   "title": "AI Advertisement 01",
-   "category": "AI Ads",
-   "desc": "Replace this text, the thumbnail and the video from the admin panel.",
+   "id": "l1",
+   "title": "Context Memory",
+   "category": "Explainer",
+   "format": "long",
+   "desc": "An explainer video about context memory.",
    "thumb": "",
    "video": "",
    "featured": true,
    "visible": true
   },
   {
-   "id": "p2",
-   "title": "Cinematic Short 01",
-   "category": "Cinematic",
-   "desc": "Replace this text, the thumbnail and the video from the admin panel.",
-   "thumb": "",
-   "video": "",
-   "featured": true,
-   "visible": true
-  },
-  {
-   "id": "p3",
-   "title": "Promo Video 01",
+   "id": "l2",
+   "title": "Course Promotion: Talking Head",
    "category": "Promo",
-   "desc": "Replace this text, the thumbnail and the video from the admin panel.",
+   "format": "long",
+   "desc": "A course promotion for Leaders Academia with a talking presenter.",
    "thumb": "",
    "video": "",
    "featured": true,
    "visible": true
   },
   {
-   "id": "p4",
-   "title": "Creative Concept 01",
-   "category": "Creative",
-   "desc": "Replace this text, the thumbnail and the video from the admin panel.",
+   "id": "l3",
+   "title": "Dress Showcase",
+   "category": "Fashion",
+   "format": "long",
+   "desc": "A short 16:9 clip where a model shows a dress.",
    "thumb": "",
    "video": "",
    "featured": true,
    "visible": true
   },
   {
-   "id": "p5",
-   "title": "AI Advertisement 02",
-   "category": "AI Ads",
-   "desc": "Replace this text, the thumbnail and the video from the admin panel.",
-   "thumb": "",
-   "video": "",
-   "featured": true,
-   "visible": true
-  },
-  {
-   "id": "p6",
-   "title": "Cinematic Short 02",
-   "category": "Cinematic",
-   "desc": "Replace this text, the thumbnail and the video from the admin panel.",
+   "id": "s1",
+   "title": "Leaders Academia: Course Promo 01",
+   "category": "Promo",
+   "format": "short",
+   "desc": "Course promotion for Leaders Academia.",
    "thumb": "",
    "video": "",
    "featured": false,
    "visible": true
   },
   {
-   "id": "p7",
-   "title": "Promo Video 02",
+   "id": "s2",
+   "title": "Leaders Academia: Course Promo 02",
    "category": "Promo",
-   "desc": "Replace this text, the thumbnail and the video from the admin panel.",
+   "format": "short",
+   "desc": "Course promotion for Leaders Academia.",
    "thumb": "",
    "video": "",
    "featured": false,
    "visible": true
   },
   {
-   "id": "p8",
-   "title": "Creative Concept 02",
-   "category": "Creative",
-   "desc": "Replace this text, the thumbnail and the video from the admin panel.",
+   "id": "s3",
+   "title": "Leaders Academia: Course Promo 03",
+   "category": "Promo",
+   "format": "short",
+   "desc": "Course promotion for Leaders Academia.",
+   "thumb": "",
+   "video": "",
+   "featured": false,
+   "visible": true
+  },
+  {
+   "id": "s4",
+   "title": "Aurelia: Service Promo 01",
+   "category": "AI Ads",
+   "format": "short",
+   "desc": "Promotional ad for a business selling its services.",
+   "thumb": "",
+   "video": "",
+   "featured": true,
+   "visible": true
+  },
+  {
+   "id": "s5",
+   "title": "Aurelia: Service Promo 02",
+   "category": "AI Ads",
+   "format": "short",
+   "desc": "Promotional ad for a business selling its services.",
+   "thumb": "",
+   "video": "",
+   "featured": false,
+   "visible": true
+  },
+  {
+   "id": "s6",
+   "title": "Aurelia: Service Promo 03",
+   "category": "AI Ads",
+   "format": "short",
+   "desc": "Promotional ad for a business selling its services.",
+   "thumb": "",
+   "video": "",
+   "featured": false,
+   "visible": true
+  },
+  {
+   "id": "s7",
+   "title": "HSM Mart: Glow Product Promo 01",
+   "category": "AI Ads",
+   "format": "short",
+   "desc": "Promotional video for a spa-style glow product.",
+   "thumb": "",
+   "video": "",
+   "featured": true,
+   "visible": true
+  },
+  {
+   "id": "s8",
+   "title": "HSM Mart: Glow Product Promo 02",
+   "category": "AI Ads",
+   "format": "short",
+   "desc": "Promotional video for a spa-style glow product.",
    "thumb": "",
    "video": "",
    "featured": false,
@@ -198,33 +249,57 @@
  "creatives": [
   {
    "id": "c1",
-   "title": "Creative 1",
-   "image": ""
+   "title": "The Mother’s Monster: poster",
+   "image": "/creatives/mothers-monster-poster.webp",
+   "visible": true
   },
   {
    "id": "c2",
-   "title": "Creative 2",
-   "image": ""
+   "title": "Aira AI: TikTok intro poster",
+   "image": "/creatives/aira-tiktok-intro.webp",
+   "visible": true
   },
   {
    "id": "c3",
-   "title": "Creative 3",
-   "image": ""
+   "title": "Mira (dragon form): character sheet",
+   "image": "/creatives/mira-dragon-character-sheet.webp",
+   "visible": true
   },
   {
    "id": "c4",
-   "title": "Creative 4",
-   "image": ""
+   "title": "Aira AI: avatar",
+   "image": "/creatives/aira-avatar.webp",
+   "visible": true
   },
   {
    "id": "c5",
-   "title": "Creative 5",
-   "image": ""
+   "title": "Shadow monsters: character sheet",
+   "image": "/creatives/shadow-monsters-character-sheet.webp",
+   "visible": true
   },
   {
    "id": "c6",
-   "title": "Creative 6",
-   "image": ""
+   "title": "Mira (human form): character sheet",
+   "image": "/creatives/mira-human-character-sheet.webp",
+   "visible": true
+  },
+  {
+   "id": "c7",
+   "title": "Arav: character sheet",
+   "image": "/creatives/arav-character-sheet.webp",
+   "visible": true
+  },
+  {
+   "id": "c8",
+   "title": "Gulsher Skill Center: character sheet",
+   "image": "/creatives/gulsher-character-sheet.webp",
+   "visible": true
+  },
+  {
+   "id": "c9",
+   "title": "AI Automation course: poster",
+   "image": "/creatives/ai-automation-course-poster.webp",
+   "visible": true
   }
  ],
  "services": [
@@ -268,16 +343,16 @@
   "image": "",
   "stats": [
    {
-    "value": "—",
-    "label": "Videos made"
-   },
-   {
-    "value": "2",
-    "label": "Channels"
+    "value": "11",
+    "label": "Videos in this portfolio"
    },
    {
     "value": "4",
     "label": "Video styles"
+   },
+   {
+    "value": "9",
+    "label": "AI creatives"
    }
   ]
  },

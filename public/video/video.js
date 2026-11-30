@@ -27,12 +27,20 @@
   const rafs = new Set();
   const state = { filter: 'All' };
 
+  const lum = h => { h = String(h || '').replace('#', ''); if (h.length === 3) h = h.replace(/./g, '$&$&'); const n = parseInt(h.slice(0, 6), 16); if (isNaN(n)) return 0; return (0.2126 * (n >> 16) + 0.7152 * (n >> 8 & 255) + 0.0722 * (n & 255)) / 255; };
+  const SHORTS_DEF = { id: 'shorts', visible: true, nav: 'Shorts', kicker: 'SHORTS', title: 'Quick *shorts*', sub: 'Vertical videos made for Reels, TikTok and YouTube Shorts.' };
+  function ensure(c) {
+    if (c.sections && !c.sections.some(s => s.id === 'shorts')) { const i = c.sections.findIndex(s => s.id === 'work'); c.sections.splice(i < 0 ? c.sections.length : i + 1, 0, { ...SHORTS_DEF }); }
+    (c.projects || []).forEach(p => { if (!p.format) p.format = 'long'; }); return c;
+  }
+
   /* ---------- theme ---------- */
   function applyTheme(t) {
     const r = document.documentElement.style, set = (k, v, ok) => { if (ok(v)) r.setProperty(k, v); };
     t = t || {};
     set('--bg', t.bg, isColor); set('--bg2', t.bg2, isColor); set('--text', t.text, isColor); set('--muted', t.muted, isColor);
     set('--a', t.accent, isColor); set('--a2', t.accent2, isColor); set('--a3', t.accent3, isColor); set('--cool', t.cool, isColor); set('--grad', t.gradient, isGrad);
+    document.documentElement.dataset.mode = isColor(t.bg) && /^#/.test(t.bg) && lum(t.bg) > .55 ? 'light' : 'dark';
     if (isColor(t.bg)) { const m = $('meta[name=theme-color]'); if (m) m.content = t.bg; }
   }
 
@@ -45,7 +53,7 @@
       const h = C.hero || {}, t = C.theme || {}, top = vis().filter(p => p.featured).concat(vis()).slice(0, 3);
       const bgv = safeUrl(t.heroVideo), bgi = safeUrl(t.heroImage);
       const bg = bgv ? `<div class="hero-bg"><video src="${esc(bgv)}" autoplay muted loop playsinline></video></div>` : bgi ? `<div class="hero-bg"><img src="${esc(bgi)}" alt=""></div>` : '';
-      const cards = [0, 1, 2].map(i => { const p = top[i]; const th = p ? thumbOf(p) : ''; return `<div class="fcard c${i + 1} ${th ? '' : 'art'}" style="${th ? 'background-image:' + cssUrl(th) : artStyle((p && p.id) || 'h' + i)}"></div>`; }).join('');
+      const cr = (C.creatives || []).filter(c => c.visible !== false && safeUrl(c.image)).map(c => c.image); const cards = [0, 1, 2].map(i => { const p = top[i]; const th = (p ? thumbOf(p) : '') || cr[i] || ''; return `<div class="fcard c${i + 1} ${th ? '' : 'art'}" style="${th ? 'background-image:' + cssUrl(th) : artStyle((p && p.id) || 'h' + i)}"></div>`; }).join('');
       return `<section id="hero" class="hero" data-sec="hero">${bg}<div class="wrap hero-grid"><div class="hero-copy"><p class="eyebrow rv">${esc(h.eyebrow)}</p><h1>${words(h.headline || '')}</h1><p class="lead rv" style="--d:4">${esc(h.sub)}</p><div class="cta rv" style="--d:5"><a class="btn glow" href="#${firstVisible(['work', 'featured'])}">${esc(h.cta1)}</a><a class="btn ghost" href="#${firstVisible(['contact'])}">${esc(h.cta2)}</a></div><ul class="badges rv" style="--d:6">${(h.badges || []).map(b => `<li>${esc(b)}</li>`).join('')}</ul></div><div class="stage" aria-hidden="true"><i class="orb"></i>${cards}</div></div><i class="cue" aria-hidden="true"></i></section>`;
     },
     featured(s) {
@@ -54,8 +62,13 @@
       return `<section id="featured" data-sec="featured"><div class="wrap">${secHead(s)}<div class="ringwrap rv" id="rw"><div class="ring" id="ring">${list.map((p, i) => { const th = thumbOf(p); return `<button class="ritem ${th ? '' : 'art'}" data-open="${esc(p.id)}" data-i="${i}" style="${th ? 'background-image:' + cssUrl(th) : artStyle(p.id)}" aria-label="Play ${esc(p.title)}"><span class="lab"><small>${esc(p.category)}</small><h3>${esc(p.title)}</h3></span></button>`; }).join('')}</div></div><div class="rnav rv"><button id="rprev" aria-label="Previous">←</button><button id="rnext" aria-label="Next">→</button></div></div></section>`;
     },
     work(s) {
-      const cats = C.categories || [], items = vis();
+      const items = vis().filter(p => p.format !== 'short'); if (!items.length) return '';
+      const used = new Set(items.map(p => p.category)), cats = (C.categories || []).filter(c => used.has(c));
       return `<section id="work" data-sec="work"><div class="wrap">${secHead(s)}<div class="filters rv" id="filters">${['All', ...cats].map(c => `<button class="fl${c === state.filter ? ' on' : ''}" data-f="${esc(c)}">${esc(c)}</button>`).join('')}</div><div class="grid" id="grid">${items.map((p, i) => card(p, i)).join('')}</div></div></section>`;
+    },
+    shorts(s) {
+      const items = vis().filter(p => p.format === 'short'); if (!items.length) return '';
+      return `<section id="shorts" data-sec="shorts"><div class="wrap">${secHead(s)}<div class="shorts" id="shorts-grid">${items.map((p, i) => card(p, i)).join('')}</div></div></section>`;
     },
     creatives(s) {
       const items = (C.creatives || []).filter(c => c.visible !== false); if (!items.length) return '';
@@ -79,7 +92,7 @@
 
   function card(p, i) {
     const th = thumbOf(p), k = kind(p.video);
-    return `<article class="card rv" data-cat="${esc(p.category)}" style="--d:${i % 3}"><button class="card-btn tilt" data-open="${esc(p.id)}" data-k="${k}" aria-label="${k ? 'Play ' : ''}${esc(p.title)}"><div class="thumb ${th ? '' : 'art'}" ${th ? '' : `style="${artStyle(p.id)}"`}>${th ? `<div class="im" style="background-image:${cssUrl(th)}"></div>` : ''}<i class="shine"></i>${k ? '<i class="play"></i>' : ''}<span class="chip">${esc(p.category)}</span></div><div class="meta"><h3>${esc(p.title)}</h3><p>${esc(p.desc)}</p></div></button></article>`;
+    return `<article class="card rv${p.format === 'short' ? ' short' : ''}" data-cat="${esc(p.category)}" style="--d:${i % 3}"><button class="card-btn tilt" data-open="${esc(p.id)}" data-k="${k}" aria-label="${k ? 'Play ' : ''}${esc(p.title)}"><div class="thumb ${th ? '' : 'art'}" ${th ? '' : `style="${artStyle(p.id)}"`}>${th ? `<div class="im" style="background-image:${cssUrl(th)}"></div>` : ''}<i class="shine"></i>${k ? '<i class="play"></i>' : ''}<span class="chip">${esc(p.category)}</span></div><div class="meta"><h3>${esc(p.title)}</h3><p>${esc(p.desc)}</p></div></button></article>`;
   }
 
   /* ---------- render ---------- */
@@ -89,7 +102,7 @@
     document.documentElement.dataset.int = an.intensity || 'medium';
     calm = mq('(prefers-reduced-motion: reduce)'); document.body.classList.toggle('calm', calm);
     document.title = (C.meta && (C.meta.name + ' · ' + C.meta.title)) || document.title;
-    const secs = (C.sections || []).filter(s => s.visible !== false);
+    ensure(C); const secs = (C.sections || []).filter(s => s.visible !== false);
     $('#main').innerHTML = secs.map(s => R[s.id] ? R[s.id](s) : '').join('');
     $('#nav').innerHTML = secs.filter(s => s.nav && R[s.id] && $('#' + s.id)).map(s => `<a href="#${s.id}">${esc(s.nav)}</a>`).join('');
     const name = (C.meta && C.meta.name) || '', parts = name.split(' ');
@@ -206,9 +219,10 @@
   /* ---------- lightbox ---------- */
   const lb = $('#lb'), box = $('#lb-box'), cap = $('#lb-cap'); let lastFocus;
   function openLB(html, caption) { lastFocus = document.activeElement; box.innerHTML = html; cap.textContent = caption || ''; lb.hidden = false; requestAnimationFrame(() => lb.classList.add('show')); document.body.style.overflow = 'hidden'; $('#lb-x').focus(); }
-  function closeLB() { lb.classList.remove('show'); lb.hidden = true; box.innerHTML = ''; document.body.style.overflow = ''; if (lastFocus) lastFocus.focus(); }
+  function closeLB() { lb.classList.remove('show'); lb.hidden = true; box.innerHTML = ''; box.classList.remove('v'); document.body.style.overflow = ''; if (lastFocus) lastFocus.focus(); }
   function openProject(id) {
     const p = (C.projects || []).find(x => x.id === id); if (!p) return; const u = safeUrl(p.video), k = kind(u);
+    box.classList.toggle('v', p.format === 'short');
     if (k === 'yt') openLB(`<iframe src="https://www.youtube-nocookie.com/embed/${ytId(u)}?autoplay=1&rel=0&modestbranding=1" title="${esc(p.title)}" allow="autoplay;encrypted-media;picture-in-picture;fullscreen" allowfullscreen></iframe>`, p.title);
     else if (k === 'vimeo') openLB(`<iframe src="https://player.vimeo.com/video/${vimeoId(u)}?autoplay=1" title="${esc(p.title)}" allow="autoplay;fullscreen;picture-in-picture" allowfullscreen></iframe>`, p.title);
     else if (k === 'file') openLB(`<video src="${esc(u)}" controls autoplay playsinline></video>`, p.title);

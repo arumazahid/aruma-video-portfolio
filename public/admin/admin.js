@@ -45,12 +45,15 @@
   const addBtn = (l, t) => `<button class="pri" data-add="${l}" type="button">+ ${esc(t)}</button>`;
 
   const NEW = {
-    projects: () => ({ id: 'p' + Date.now().toString(36), title: 'New project', category: (C.categories || [])[0] || '', desc: '', thumb: '', video: '', featured: false, visible: true }),
+    projects: () => ({ id: 'p' + Date.now().toString(36), format: 'long', title: 'New project', category: (C.categories || [])[0] || '', desc: '', thumb: '', video: '', featured: false, visible: true }),
     creatives: () => ({ id: 'c' + Date.now().toString(36), title: 'New creative', image: '', visible: true }),
     services: () => ({ title: 'New service', text: '' }), channels: () => ({ name: 'New channel', handle: '', url: '', desc: '' }), 'about.stats': () => ({ value: '', label: '' })
   };
 
   const PRESETS = [
+    ['Soft Ivory (light)', { bg: '#fbf5ef', bg2: '#ffe6d6', text: '#1c1015', muted: '#6c5a5c', accent: '#e63946', accent2: '#ff8a3d', accent3: '#c2410c', cool: '#8b6bff', gradient: 'linear-gradient(120deg, #e63946, #ff8a3d)' }],
+    ['Rose Cream (light)', { bg: '#fff6f6', bg2: '#ffe3ea', text: '#26121a', muted: '#74595f', accent: '#e11d74', accent2: '#ff7a59', accent3: '#be185d', cool: '#7c5cff', gradient: 'linear-gradient(120deg, #e11d74, #ff7a59)' }],
+    ['Sky Light', { bg: '#f4f8ff', bg2: '#dfeaff', text: '#0f1a2e', muted: '#55657e', accent: '#2f6bff', accent2: '#ff8a3d', accent3: '#1d4ed8', cool: '#a855f7', gradient: 'linear-gradient(120deg, #2f6bff, #a855f7)' }],
     ['Crimson Noir', { bg: '#07040a', bg2: '#16070d', text: '#f7f0ea', muted: '#bcaaa4', accent: '#ff3b3b', accent2: '#ff9340', accent3: '#ffd9b0', cool: '#8b6bff', gradient: 'linear-gradient(120deg, #ff3b3b, #ff9340)' }],
     ['Ember Cinema', { bg: '#0b0503', bg2: '#1f0a04', text: '#fff3e6', muted: '#c9ac98', accent: '#ff5a1f', accent2: '#ffb703', accent3: '#ffe8c2', cool: '#d62828', gradient: 'linear-gradient(115deg, #ff5a1f, #ffb703)' }],
     ['Rose Gold', { bg: '#0d0709', bg2: '#24111b', text: '#fff1ec', muted: '#c9aaa6', accent: '#ff6b8a', accent2: '#f4b183', accent3: '#ffe3d5', cool: '#b983ff', gradient: 'linear-gradient(120deg, #ff6b8a, #f4b183)' }],
@@ -84,7 +87,7 @@
       return `<h2>Sections</h2><p class="hint">Hide a section with the tick box. Use ↑ ↓ to change the order on the website.</p>` + C.sections.map((s, i) => item('sections', i, s.id.toUpperCase(), `${F.bool('Visible on the website', `sections.${i}.visible`)}${s.id === 'hero' ? '<p class="hint">Hero text is edited in “Hero &amp; titles”.</p>' : `<div class="row2">${F.text('Menu name', `sections.${i}.nav`)}${F.text('Small label', `sections.${i}.kicker`)}</div>${F.text('Heading', `sections.${i}.title`, { hint: 'Use *stars* around a word to colour it.' })}${F.text('Line under heading', `sections.${i}.sub`, { area: true })}`}`, { del: false })).join('');
     },
     projects() {
-      return `<h2>Projects</h2><p class="hint">Each project is one card. Paste the video link (a YouTube link gets its thumbnail automatically) and upload a thumbnail if you want your own.</p>` + C.projects.map((p, i) => item('projects', i, p.title, `${F.text('Title', `projects.${i}.title`)}${F.sel('Category', `projects.${i}.category`, [...new Set([...(C.categories || []), p.category].filter(Boolean))])}${F.text('Short description', `projects.${i}.desc`, { area: true })}${F.img('Thumbnail', `projects.${i}.thumb`, { hint: 'Leave empty to use the YouTube thumbnail, or a coloured placeholder.' })}${F.img('Video', `projects.${i}.video`, { video: true, hint: 'Paste a YouTube or Vimeo link (or a direct .mp4 link). The popup player opens it.' })}<div class="row2">${F.bool('Show in rotating Featured ring', `projects.${i}.featured`)}${F.boolDef('Visible', `projects.${i}.visible`)}</div>`)).join('') + addBtn('projects', 'Add project');
+      return `<h2>Projects</h2><p class="hint">Each project is one card. Paste the video link (a YouTube link gets its thumbnail automatically) and upload a thumbnail if you want your own.</p>` + C.projects.map((p, i) => item('projects', i, p.title, `${F.text('Title', `projects.${i}.title`)}${F.sel('Format', `projects.${i}.format`, [['long', 'Long video (16:9)'], ['short', 'Short (9:16)']])}${F.sel('Category', `projects.${i}.category`, [...new Set([...(C.categories || []), p.category].filter(Boolean))])}${F.text('Short description', `projects.${i}.desc`, { area: true })}${F.img('Thumbnail', `projects.${i}.thumb`, { hint: 'Leave empty to use the YouTube thumbnail, or a coloured placeholder.' })}${F.img('Video', `projects.${i}.video`, { video: true, hint: 'Paste a YouTube or Vimeo link (or a direct .mp4 link). The popup player opens it.' })}<div class="row2">${F.bool('Show in rotating Featured ring', `projects.${i}.featured`)}${F.boolDef('Visible', `projects.${i}.visible`)}</div>`)).join('') + addBtn('projects', 'Add project');
     },
     categories() { return `<h2>Categories</h2><p class="hint">These become the filter buttons. If you rename one, update the category of its projects too.</p><div class="card">${F.lines('Categories', 'categories')}</div>`; },
     creatives() { return `<h2>Creatives</h2><p class="hint">AI images, posters and thumbnails.</p>` + C.creatives.map((c, i) => item('creatives', i, c.title, `${F.text('Title', `creatives.${i}.title`)}${F.img('Image', `creatives.${i}.image`)}${F.boolDef('Visible', `creatives.${i}.visible`)}`)).join('') + addBtn('creatives', 'Add creative'); },
@@ -155,6 +158,8 @@
     DEF = await (await fetch('../video/content.default.json', { cache: 'no-store' })).json();
     let cur = null; try { cur = await (await fetch('/api/content?fresh=' + Date.now(), { cache: 'no-store' })).json(); } catch (e) { }
     C = fill(DEF, cur && cur.projects ? cur : DEF);
+    DEF.sections.forEach((d, i) => { if (!C.sections.some(s => s.id === d.id)) C.sections.splice(Math.min(i, C.sections.length), 0, JSON.parse(JSON.stringify(d))); });
+    C.projects.forEach(p => { if (!p.format) p.format = 'long'; });
     $('#login').hidden = true; $('#app').hidden = false; render(); mark(false);
   }
   $('#lf').addEventListener('submit', async e => {
