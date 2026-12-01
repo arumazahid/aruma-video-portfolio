@@ -6,15 +6,15 @@
  },
  "automationUrl": "https://aruma-ai-automation.vercel.app/",
  "theme": {
-  "bg": "#fbf5ef",
-  "bg2": "#ffe6d6",
-  "text": "#1c1015",
-  "muted": "#6c5a5c",
-  "accent": "#e63946",
-  "accent2": "#ff8a3d",
-  "accent3": "#c2410c",
+  "bg": "#07040a",
+  "bg2": "#16070d",
+  "text": "#f7f0ea",
+  "muted": "#bcaaa4",
+  "accent": "#ff3b3b",
+  "accent2": "#ff9340",
+  "accent3": "#ffd9b0",
   "cool": "#8b6bff",
-  "gradient": "linear-gradient(120deg, #e63946, #ff8a3d)",
+  "gradient": "linear-gradient(120deg, #ff3b3b, #ff9340)",
   "heroImage": "",
   "heroVideo": ""
  },
@@ -51,12 +51,28 @@
    "sub": ""
   },
   {
+   "id": "about",
+   "visible": true,
+   "nav": "About",
+   "kicker": "ABOUT",
+   "title": "The person behind the *videos*",
+   "sub": ""
+  },
+  {
+   "id": "skills",
+   "visible": true,
+   "nav": "Skills",
+   "kicker": "SKILLS",
+   "title": "What I'm *good at*",
+   "sub": "Skills I use in every video."
+  },
+  {
    "id": "featured",
    "visible": true,
    "nav": "Featured",
    "kicker": "FEATURED",
    "title": "Fresh from the *studio*",
-   "sub": "A rotating look at my best recent work. Drag, or press a card to play."
+   "sub": "A rotating look at my best work. Drag, or press a card to play."
   },
   {
    "id": "work",
@@ -75,12 +91,12 @@
    "sub": "Vertical videos made for Reels, TikTok and YouTube Shorts."
   },
   {
-   "id": "creatives",
+   "id": "tools",
    "visible": true,
-   "nav": "Creatives",
-   "kicker": "CREATIVES",
-   "title": "AI *creatives* & thumbnails",
-   "sub": "Images and visuals made for campaigns and channels."
+   "nav": "Tools",
+   "kicker": "TOOLS",
+   "title": "Tools I *use*",
+   "sub": "The tools behind my videos."
   },
   {
    "id": "services",
@@ -91,20 +107,28 @@
    "sub": "Everything a brand or creator needs to put a video out."
   },
   {
-   "id": "channels",
+   "id": "more",
    "visible": true,
+   "nav": "More",
+   "kicker": "MORE ABOUT ME",
+   "title": "Education, experience & *more*",
+   "sub": "My full background lives in my AI Automation portfolio. These links take you straight to it."
+  },
+  {
+   "id": "creatives",
+   "visible": false,
+   "nav": "Creatives",
+   "kicker": "CREATIVES",
+   "title": "AI *creatives*",
+   "sub": "Images and visuals made for campaigns."
+  },
+  {
+   "id": "channels",
+   "visible": false,
    "nav": "Channels",
    "kicker": "CHANNELS",
    "title": "Watch more on my *channels*",
    "sub": "New videos are posted here first."
-  },
-  {
-   "id": "about",
-   "visible": true,
-   "nav": "About",
-   "kicker": "ABOUT",
-   "title": "The person behind the *videos*",
-   "sub": ""
   },
   {
    "id": "contact",
@@ -246,62 +270,7 @@
    "visible": true
   }
  ],
- "creatives": [
-  {
-   "id": "c1",
-   "title": "The Mother’s Monster: poster",
-   "image": "/creatives/mothers-monster-poster.webp",
-   "visible": true
-  },
-  {
-   "id": "c2",
-   "title": "Aira AI: TikTok intro poster",
-   "image": "/creatives/aira-tiktok-intro.webp",
-   "visible": true
-  },
-  {
-   "id": "c3",
-   "title": "Mira (dragon form): character sheet",
-   "image": "/creatives/mira-dragon-character-sheet.webp",
-   "visible": true
-  },
-  {
-   "id": "c4",
-   "title": "Aira AI: avatar",
-   "image": "/creatives/aira-avatar.webp",
-   "visible": true
-  },
-  {
-   "id": "c5",
-   "title": "Shadow monsters: character sheet",
-   "image": "/creatives/shadow-monsters-character-sheet.webp",
-   "visible": true
-  },
-  {
-   "id": "c6",
-   "title": "Mira (human form): character sheet",
-   "image": "/creatives/mira-human-character-sheet.webp",
-   "visible": true
-  },
-  {
-   "id": "c7",
-   "title": "Arav: character sheet",
-   "image": "/creatives/arav-character-sheet.webp",
-   "visible": true
-  },
-  {
-   "id": "c8",
-   "title": "Gulsher Skill Center: character sheet",
-   "image": "/creatives/gulsher-character-sheet.webp",
-   "visible": true
-  },
-  {
-   "id": "c9",
-   "title": "AI Automation course: poster",
-   "image": "/creatives/ai-automation-course-poster.webp",
-   "visible": true
-  }
- ],
+ "creatives": [],
  "services": [
   {
    "title": "AI video advertisements",
@@ -337,24 +306,11 @@
  "about": {
   "title": "Hi, I’m Aruma.",
   "paragraphs": [
-   "I make AI videos, from ads to cinematic films.",
+   "I make AI videos: promotional ads, explainers and short-form content.",
    "Add a few lines about your work and how you like to collaborate."
   ],
   "image": "",
-  "stats": [
-   {
-    "value": "11",
-    "label": "Videos in this portfolio"
-   },
-   {
-    "value": "4",
-    "label": "Video styles"
-   },
-   {
-    "value": "9",
-    "label": "AI creatives"
-   }
-  ]
+  "stats": []
  },
  "contact": {
   "email": "arumazahid@gmail.com",
@@ -370,5 +326,64 @@
   "linkedin": "https://www.linkedin.com/in/aruma-zahid-235a31437/",
   "facebook": "",
   "x": ""
- }
+ },
+ "skills": [
+  {
+   "name": "AI video creation",
+   "text": "Scenes, characters and visuals made with AI tools."
+  },
+  {
+   "name": "Promotional ads",
+   "text": "Short ads for businesses, products and services."
+  },
+  {
+   "name": "Video editing",
+   "text": "Cuts, pacing, sound and captions."
+  },
+  {
+   "name": "Character design",
+   "text": "Consistent characters across scenes."
+  },
+  {
+   "name": "Posters and thumbnails",
+   "text": "AI images and posters for campaigns."
+  },
+  {
+   "name": "Talking-head videos",
+   "text": "Presenter-style explainers and course promotions."
+  }
+ ],
+ "tools": [],
+ "links": [
+  {
+   "title": "Education & experience",
+   "text": "My learning journey and experience.",
+   "path": "#journey",
+   "inAbout": true
+  },
+  {
+   "title": "My CV",
+   "text": "See or download my CV.",
+   "path": "resume.html",
+   "inAbout": true
+  },
+  {
+   "title": "Full skills",
+   "text": "All my skills in one place.",
+   "path": "#skills",
+   "inAbout": false
+  },
+  {
+   "title": "Tools I use",
+   "text": "The tools behind my work.",
+   "path": "tools.html",
+   "inAbout": false
+  },
+  {
+   "title": "AI Automation portfolio",
+   "text": "AI agents, workflows and dashboards.",
+   "path": "",
+   "inAbout": false
+  }
+ ]
 }

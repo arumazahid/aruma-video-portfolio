@@ -28,11 +28,17 @@
   const state = { filter: 'All' };
 
   const lum = h => { h = String(h || '').replace('#', ''); if (h.length === 3) h = h.replace(/./g, '$&$&'); const n = parseInt(h.slice(0, 6), 16); if (isNaN(n)) return 0; return (0.2126 * (n >> 16) + 0.7152 * (n >> 8 & 255) + 0.0722 * (n & 255)) / 255; };
-  const SHORTS_DEF = { id: 'shorts', visible: true, nav: 'Shorts', kicker: 'SHORTS', title: 'Quick *shorts*', sub: 'Vertical videos made for Reels, TikTok and YouTube Shorts.' };
+  const DEFS = {
+    skills: { after: 'about', s: { id: 'skills', visible: true, nav: 'Skills', kicker: 'SKILLS', title: "What I'm *good at*", sub: 'Skills I use in every video.' } },
+    shorts: { after: 'work', s: { id: 'shorts', visible: true, nav: 'Shorts', kicker: 'SHORTS', title: 'Quick *shorts*', sub: 'Vertical videos made for Reels, TikTok and YouTube Shorts.' } },
+    tools: { after: 'shorts', s: { id: 'tools', visible: true, nav: 'Tools', kicker: 'TOOLS', title: 'Tools I *use*', sub: 'The tools behind my videos.' } },
+    more: { after: 'services', s: { id: 'more', visible: true, nav: 'More', kicker: 'MORE ABOUT ME', title: 'Education, experience & *more*', sub: 'My full background lives in my AI Automation portfolio. These links take you straight to it.' } }
+  };
   function ensure(c) {
-    if (c.sections && !c.sections.some(s => s.id === 'shorts')) { const i = c.sections.findIndex(s => s.id === 'work'); c.sections.splice(i < 0 ? c.sections.length : i + 1, 0, { ...SHORTS_DEF }); }
+    if (c.sections) for (const k in DEFS) { if (c.sections.some(s => s.id === k)) continue; let i = c.sections.findIndex(s => s.id === DEFS[k].after); if (i < 0) i = c.sections.findIndex(s => s.id === 'contact') - 1; c.sections.splice(i + 1, 0, { ...DEFS[k].s }); }
     (c.projects || []).forEach(p => { if (!p.format) p.format = 'long'; }); return c;
   }
+  const link = p => { p = String(p || ''); if (/^https?:\/\//i.test(p)) return p; const base = safeUrl(C.automationUrl); if (!base) return safeUrl(p) || '#'; try { return new URL(p, base).href; } catch (e) { return base; } };
 
   /* ---------- theme ---------- */
   function applyTheme(t) {
@@ -70,6 +76,9 @@
       const items = vis().filter(p => p.format === 'short'); if (!items.length) return '';
       return `<section id="shorts" data-sec="shorts"><div class="wrap">${secHead(s)}<div class="shorts" id="shorts-grid">${items.map((p, i) => card(p, i)).join('')}</div></div></section>`;
     },
+    skills(s) { const it = C.skills || []; if (!it.length) return ''; return `<section id="skills" data-sec="skills"><div class="wrap">${secHead(s)}<div class="svc sk3">${it.map((v, i) => `<article class="sc rv" style="--d:${i % 3}"><h3>${esc(v.name)}</h3><p>${esc(v.text)}</p></article>`).join('')}</div></div></section>`; },
+    tools(s) { const it = C.tools || []; if (!it.length) return ''; return `<section id="tools" data-sec="tools"><div class="wrap">${secHead(s)}<div class="tl">${it.map((v, i) => `<article class="sc rv" style="--d:${i % 4}"><h3>${esc(v.name)}</h3><p>${esc(v.text)}</p></article>`).join('')}</div></div></section>`; },
+    more(s) { const it = (C.links || []).filter(l => l.title); if (!it.length) return ''; return `<section id="more" data-sec="more"><div class="wrap">${secHead(s)}<div class="lks">${it.map((l, i) => `<a class="lk rv" style="--d:${i % 3}" href="${esc(link(l.path))}" target="_blank" rel="noopener"><h3>${esc(l.title)}</h3><p>${esc(l.text)}</p><span class="go2">OPEN →</span></a>`).join('')}</div></div></section>`; },
     creatives(s) {
       const items = (C.creatives || []).filter(c => c.visible !== false); if (!items.length) return '';
       return `<section id="creatives" data-sec="creatives"><div class="wrap">${secHead(s)}<div class="mason">${items.map((c, i) => `<button class="mi rv" style="--d:${i % 3}" data-img="${esc(c.image)}" data-cap="${esc(c.title)}">${safeUrl(c.image) ? `<img src="${esc(c.image)}" alt="${esc(c.title)}" loading="lazy">` : `<div class="artbox art" style="${artStyle('c' + i)};--r:${[1, 1.25, .8, 1.1, .9, 1.3][i % 6]}"></div>`}<span>${esc(c.title)}</span></button>`).join('')}</div></div></section>`;
@@ -78,7 +87,7 @@
     channels(s) { const ch = (C.channels || []).filter(c => c.name); if (!ch.length) return ''; return `<section id="channels" data-sec="channels"><div class="wrap">${secHead(s)}<div class="chs">${ch.map((c, i) => { const u = safeUrl(c.url); return `<${u ? 'a href="' + esc(u) + '" target="_blank" rel="noopener"' : 'div'} class="ch rv" style="--d:${i}"><small>${esc(c.handle)}</small><h3>${esc(c.name)}</h3><p>${esc(c.desc)}</p>${u ? '<span class="go2">VISIT CHANNEL →</span>' : ''}</${u ? 'a' : 'div'}>`; }).join('')}</div></div></section>`; },
     about(s) {
       const a = C.about || {}, img = safeUrl(a.image), ini = (C.meta && C.meta.name || 'A').trim()[0];
-      return `<section id="about" data-sec="about"><div class="wrap about"><div class="ph rv">${img ? `<img src="${esc(img)}" alt="${esc(C.meta && C.meta.name)}" loading="lazy">` : `<div class="art" style="${artStyle('about')}">${esc(ini)}</div>`}</div><div><p class="eyebrow rv">${esc(s.kicker)}</p><h2 style="margin-top:14px">${words(a.title || s.title)}</h2>${(a.paragraphs || []).map((p, i) => `<p class="rv" style="--d:${i + 1}">${esc(p)}</p>`).join('')}<div class="stats rv" style="--d:3">${(a.stats || []).map(x => `<div><b data-count="${esc(x.value)}">${esc(x.value)}</b><span>${esc(x.label)}</span></div>`).join('')}</div></div></div></section>`;
+      return `<section id="about" data-sec="about"><div class="wrap about${img ? '' : ' solo'}">${img ? `<div class="ph rv"><img src="${esc(img)}" alt="${esc(C.meta && C.meta.name)}" loading="lazy"></div>` : ''}<div><p class="eyebrow rv">${esc(s.kicker)}</p><h2 class="rv" style="margin-top:14px">${words(a.title || s.title)}</h2>${(a.paragraphs || []).map((p, i) => `<p class="rv" style="--d:${i + 1}">${esc(p)}</p>`).join('')}<div class="stats rv" style="--d:3">${(a.stats || []).map(x => `<div><b data-count="${esc(x.value)}">${esc(x.value)}</b><span>${esc(x.label)}</span></div>`).join('')}</div>${(C.links || []).some(l => l.inAbout) ? `<div class="alinks rv" style="--d:4">${(C.links || []).filter(l => l.inAbout && l.title).map((l, i) => `<a class="btn ${i ? 'ghost' : 'glow'}" href="${esc(link(l.path))}" target="_blank" rel="noopener">${esc(l.title)} →</a>`).join('')}</div>` : ''}</div></div></section>`;
     },
     contact(s) {
       const c = C.contact || {}, so = C.social || {}, wa = String(c.whatsapp || '').replace(/\D/g, '');
@@ -109,7 +118,9 @@
     $('#logo').innerHTML = esc(parts[0] || '').toUpperCase() + (parts[1] ? `<span>${esc(parts.slice(1).join(' ')).toUpperCase()}</span>` : '');
     const au = safeUrl(C.automationUrl); const sw = $('#switch'); if (au) sw.href = au;
     $('#foot').innerHTML = `<span>© ${new Date().getFullYear()} ${esc(name)}</span><span><a href="../">Choose portfolio</a> · <a href="${esc(au || '../')}">AI Automation portfolio</a></span>`;
-    initReveal(); initRing(); initTilt(); initCounts(); initParallaxHero();
+    $('#dots').innerHTML = secs.filter(s => R[s.id] && $('#' + s.id)).map(s => `<button type="button" data-go="${s.id}" data-t="${esc(s.id === 'hero' ? 'Top' : s.nav || s.id)}" aria-label="${esc(s.nav || s.id)}"></button>`).join('');
+    document.documentElement.classList.toggle('slides', innerWidth >= 900 && !calm);
+    lastCur = ''; initReveal(); initRing(); initTilt(); initCounts(); initParallaxHero();
     if (!first) $$('.rv,.hero-copy,.sh').forEach(e => e.classList.add('in'));
     setupParticles(an.particles !== false && !calm);
   }
@@ -120,8 +131,6 @@
     if (io) io.disconnect();
     io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12, rootMargin: '0px 0px -6% 0px' });
     $$('.rv,.sh').forEach(el => { if (!el.closest('.hero-copy')) io.observe(el); });
-    const spy = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) $$('#nav a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id)); }), { rootMargin: '-45% 0px -50% 0px' });
-    $$('section[id]').forEach(s => spy.observe(s));
   }
 
   /* ---------- 3D rotating ring ---------- */
@@ -192,12 +201,14 @@
     const loop = () => { cx += (tx - cx) * .08; cy += (ty - cy) * .08; st.style.setProperty('--mx', cx.toFixed(3)); st.style.setProperty('--my', cy.toFixed(3)); raf = (Math.abs(tx - cx) + Math.abs(ty - cy) > .003) ? requestAnimationFrame(loop) : 0; };
     hero.addEventListener('pointermove', mv); heroOff = () => hero.removeEventListener('pointermove', mv);
   }
-  let ticking = false;
+  let ticking = false, lastCur = '';
   function onScroll() {
     if (ticking) return; ticking = true;
     requestAnimationFrame(() => {
       ticking = false; const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
-      $('#prog').style.transform = `scaleX(${max > 0 ? y / max : 0})`; $('#top').classList.toggle('stuck', y > 40);
+      $('#prog').style.transform = `scaleX(${max > 0 ? y / max : 0})`;
+      let cur = ''; for (const s of $$('main > section[id]')) { if (s.getBoundingClientRect().top <= innerHeight * .45) cur = s.id; else break; }
+      if (cur !== lastCur) { lastCur = cur; $$('#nav a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + cur)); $$('#dots button').forEach(b => b.classList.toggle('on', b.dataset.go === cur)); } $('#top').classList.toggle('stuck', y > 40);
       if (!calm && (C.anim || {}).parallax !== false) { const h = $('.hero-copy'), s = $('.stage'); if (h && y < innerHeight * 1.2) { h.style.transform = `translateY(${y * .12}px)`; h.style.opacity = Math.max(0, 1 - y / (innerHeight * .9)); } if (s && y < innerHeight * 1.2) s.style.translate = `0 ${y * .18}px`; const b = $('.b1'); if (b) b.style.translate = `0 ${y * -.05}px`; }
     });
   }
@@ -237,6 +248,14 @@
   addEventListener('keydown', e => { if (e.key === 'Escape' && !lb.hidden) closeLB(); });
   $('#burger').addEventListener('click', () => { const o = $('#nav').classList.toggle('open'); $('#burger').setAttribute('aria-expanded', o); });
   addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', () => document.documentElement.classList.toggle('slides', innerWidth >= 900 && !calm));
+  document.addEventListener('click', e => { const g = e.target.closest('[data-go]'); if (g) { const t = $('#' + g.dataset.go); t && t.scrollIntoView({ behavior: 'smooth' }); } });
+  addEventListener('keydown', e => {
+    if (!document.documentElement.classList.contains('slides') || !lb.hidden || /INPUT|TEXTAREA|SELECT/.test((document.activeElement || {}).tagName || '')) return;
+    const dir = e.key === 'PageDown' || e.key === 'ArrowRight' ? 1 : e.key === 'PageUp' || e.key === 'ArrowLeft' ? -1 : 0; if (!dir) return;
+    const ids = $$('#dots button').map(b => b.dataset.go), on = $('#dots button.on'), i = Math.max(0, ids.indexOf(on && on.dataset.go)), t = $('#' + ids[Math.min(ids.length - 1, Math.max(0, i + dir))]);
+    if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth' }); }
+  });
 
   /* ---------- start ---------- */
   async function load() {
