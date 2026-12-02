@@ -45,3 +45,11 @@ Password lives only in a Vercel environment variable. Login gives a signed HttpO
 !vercel deploy --prod --yes --token YOUR_VERCEL_TOKEN
 ```
 Storage (Blob, Upstash Redis) and the two environment variables still have to be added once in the Vercel dashboard (steps 3 and 4).
+
+
+## Design notes (video portfolio)
+* Default look: soft luxury (cream, nude beige, dusty rose, taupe, chocolate brown, rose gold) with a subtle marble texture. Change everything in **Admin → Design & colours** (ready-made looks include a dark one).
+* **Hero picture:** the page ships with a built-in illustration of a girl editing a video at her desk, drawn in the site colours. To use your own AI-made picture, upload it in **Admin → Hero & titles → Hero scene picture**. Tip: ask your AI tool for a plain light background so it blends into the page.
+  Prompt idea: "Elegant young woman seen from behind, sitting at a tidy desk editing a video on a large monitor, soft cream and dusty rose colour palette, chocolate brown and rose gold accents, warm soft studio light, cinematic, plain light cream background, no text."
+* **Screen recordings:** put each mp4 (compressed, ~20 MB or less) in `public/videos/` and in **Admin → Screen recordings** set the video to `/videos/name.mp4` (or paste an unlisted YouTube link).
+* **Tools** (Google Flow, Leonardo AI, Whisk, Groq, ChatGPT, Claude) are the video portfolio's own list and do not link to the AI Automation portfolio. Only **Education & experience** and **My CV** link to it.

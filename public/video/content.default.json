@@ -6,17 +6,18 @@
  },
  "automationUrl": "https://aruma-ai-automation.vercel.app/",
  "theme": {
-  "bg": "#07040a",
-  "bg2": "#16070d",
-  "text": "#f7f0ea",
-  "muted": "#bcaaa4",
-  "accent": "#ff3b3b",
-  "accent2": "#ff9340",
-  "accent3": "#ffd9b0",
-  "cool": "#8b6bff",
-  "gradient": "linear-gradient(120deg, #ff3b3b, #ff9340)",
+  "bg": "#f8f0e8",
+  "bg2": "#ecd9cc",
+  "text": "#3a2218",
+  "muted": "#8a6e63",
+  "accent": "#b76e79",
+  "accent2": "#d4a5a5",
+  "accent3": "#8f4f4f",
+  "cool": "#e8c3c3",
+  "gradient": "linear-gradient(120deg, #c47a84, #a05560 55%, #7d4545)",
   "heroImage": "",
-  "heroVideo": ""
+  "heroVideo": "",
+  "marble": true
  },
  "anim": {
   "loader": true,
@@ -31,7 +32,7 @@
  "hero": {
   "eyebrow": "AI VIDEO CREATOR",
   "headline": "I turn ideas into *cinematic* AI videos.",
-  "sub": "AI advertisements, cinematic films and promotional videos, from the first idea to the final cut.",
+  "sub": "AI advertisements, promotional films and short-form content, from the first idea to the final cut.",
   "cta1": "Explore my work",
   "cta2": "Hire me",
   "badges": [
@@ -39,7 +40,8 @@
    "Cinematic",
    "Promos",
    "Creatives"
-  ]
+  ],
+  "scene": ""
  },
  "sections": [
   {
@@ -91,12 +93,20 @@
    "sub": "Vertical videos made for Reels, TikTok and YouTube Shorts."
   },
   {
+   "id": "process",
+   "visible": true,
+   "nav": "Process",
+   "kicker": "BEHIND THE SCENES",
+   "title": "See how I *work*",
+   "sub": "Real screen recordings of my AI tools and my process."
+  },
+  {
    "id": "tools",
    "visible": true,
    "nav": "Tools",
    "kicker": "TOOLS",
    "title": "Tools I *use*",
-   "sub": "The tools behind my videos."
+   "sub": "The AI tools behind my videos."
   },
   {
    "id": "services",
@@ -109,10 +119,10 @@
   {
    "id": "more",
    "visible": true,
-   "nav": "More",
+   "nav": "Education",
    "kicker": "MORE ABOUT ME",
-   "title": "Education, experience & *more*",
-   "sub": "My full background lives in my AI Automation portfolio. These links take you straight to it."
+   "title": "Education & *experience*",
+   "sub": "My full background and CV live in my other portfolio. These links take you straight there."
   },
   {
    "id": "creatives",
@@ -353,7 +363,32 @@
    "text": "Presenter-style explainers and course promotions."
   }
  ],
- "tools": [],
+ "tools": [
+  {
+   "name": "Google Flow",
+   "text": "AI video creation and scene building."
+  },
+  {
+   "name": "Leonardo AI",
+   "text": "AI images, characters and visuals."
+  },
+  {
+   "name": "Whisk",
+   "text": "Image-based creative generation."
+  },
+  {
+   "name": "Groq",
+   "text": "Fast AI for scripts and text."
+  },
+  {
+   "name": "ChatGPT",
+   "text": "Ideas, scripts and prompts."
+  },
+  {
+   "name": "Claude",
+   "text": "Writing, planning and prompts."
+  }
+ ],
  "links": [
   {
    "title": "Education & experience",
@@ -366,24 +401,32 @@
    "text": "See or download my CV.",
    "path": "resume.html",
    "inAbout": true
+  }
+ ],
+ "recordings": [
+  {
+   "id": "r1",
+   "title": "Screen recording 01",
+   "desc": "Add what this recording shows, for example how a video is built step by step.",
+   "thumb": "",
+   "video": "",
+   "visible": true
   },
   {
-   "title": "Full skills",
-   "text": "All my skills in one place.",
-   "path": "#skills",
-   "inAbout": false
+   "id": "r2",
+   "title": "Screen recording 02",
+   "desc": "Add what this recording shows.",
+   "thumb": "",
+   "video": "",
+   "visible": true
   },
   {
-   "title": "Tools I use",
-   "text": "The tools behind my work.",
-   "path": "tools.html",
-   "inAbout": false
-  },
-  {
-   "title": "AI Automation portfolio",
-   "text": "AI agents, workflows and dashboards.",
-   "path": "",
-   "inAbout": false
+   "id": "r3",
+   "title": "Screen recording 03",
+   "desc": "Add what this recording shows.",
+   "thumb": "",
+   "video": "",
+   "visible": true
   }
  ]
 }
