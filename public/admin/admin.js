@@ -10,6 +10,7 @@ function field(o,k,label){
  var v=o[k],w=el('div','f'),l=el('label','',label||k);w.appendChild(l);
  if(typeof v==='boolean'){w.className='f ck';var c=el('input');c.type='checkbox';c.checked=v;c.onchange=function(){o[k]=c.checked;mark()};w.insertBefore(c,l)}
  else if(typeof v==='number'){var n=el('input');n.type='number';n.value=v;n.oninput=function(){o[k]=+n.value;mark()};w.appendChild(n)}
+ else if(typeof v==='string'&&/^#[0-9a-f]{6}$/i.test(v)){var ci=el('input');ci.type='color';ci.value=v;ci.oninput=function(){o[k]=ci.value;mark()};w.appendChild(ci)}
  else if(typeof v==='string'){
   var long=v.length>70||/^(text|desc|sub|paras?)$/.test(k),i=el(long?'textarea':'input');i.value=v;i.oninput=function(){o[k]=i.value;mark()};
   if(/thumb|image|logo|video/.test(k)){var r=el('div','row');r.appendChild(i);var u=btn('Upload',function(){var f=el('input');f.type='file';f.accept='image/*';f.onchange=function(){var file=f.files[0];if(!file)return;u.textContent='…';resize(file,function(blob){api('/api/upload',{method:'POST',headers:{'content-type':blob.type},body:blob}).then(function(r){return r.json()}).then(function(j){u.textContent='Upload';if(j.url){o[k]=j.url;i.value=j.url;mark()}else toast(j.error||'Upload failed')})})};f.click()});r.appendChild(u);w.appendChild(r)}
