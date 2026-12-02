@@ -1,12 +1,10 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Admin · AI Video Portfolio</title><meta name="robots" content="noindex,nofollow">
-<link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="admin.css?v=1"></head>
+<title>Admin</title><meta name="robots" content="noindex"><link rel="stylesheet" href="admin.css"></head>
 <body>
-<div id="login" class="login" hidden><form id="lf" autocomplete="on"><b class="lg-t">ADMIN</b><h1>Sign in</h1><p>Only you can change this website.</p><input id="pw" type="password" placeholder="Password" autocomplete="current-password" required><button class="pri" type="submit">Sign in</button><p id="lerr" class="err"></p></form></div>
+<div id="login" hidden><form id="lf"><h1>Admin ✦</h1><input id="pw" type="password" placeholder="Password" autocomplete="current-password" required><button class="pri">Sign in</button><p id="le"></p></form></div>
 <div id="app" hidden>
-<header class="bar"><b>AI VIDEO PORTFOLIO <small>admin</small></b><div class="bar-r"><span id="state" class="state">Saved</span><button id="pvtoggle" class="ghost sm-only" type="button">Preview</button><a class="ghost" href="../video/" target="_blank" rel="noopener">Open site ↗</a><button id="save" class="pri" type="button" disabled>Save &amp; publish</button><button id="out" class="ghost" type="button">Log out</button></div></header>
-<div class="shell"><nav id="tabs" class="tabs"></nav><main id="panel" class="panel"></main>
-<aside class="pv" id="pvbox"><div class="pv-top"><button data-w="100%" class="on">Desktop</button><button data-w="768px">Tablet</button><button data-w="390px">Phone</button></div><div class="pv-frame"><iframe id="pv" src="../video/" title="Live preview"></iframe></div></aside></div>
+<header><b>Portfolio admin</b><span id="st">Saved</span><span class="sp"></span><button data-w="100%" class="dv on">Desktop</button><button data-w="768px" class="dv">Tablet</button><button data-w="390px" class="dv">Phone</button><a href="/" target="_blank">Open site ↗</a><button id="save" class="pri" disabled>Save &amp; publish</button><button id="out">Log out</button></header>
+<div class="shell"><nav id="tabs"></nav><main id="panel"></main><aside><iframe id="pvf" src="/" title="Preview"></iframe></aside></div>
 </div><div id="toast"></div>
-<script src="admin.js?v=1"></script></body></html>
+<script src="admin.js"></script></body></html>
