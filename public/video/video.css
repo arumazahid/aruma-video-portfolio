@@ -206,3 +206,18 @@ em{background:var(--g);-webkit-background-clip:text;background-clip:text;color:t
 .sw2{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;margin-top:40px}
 .sw2 a{display:flex;align-items:center;gap:14px;padding:16px 26px;border-radius:30px;text-decoration:none;font-weight:700;transition:.3s}.sw2 a:hover{transform:translateY(-6px) rotate(-1deg)}.sw2 i{font-style:normal;font-size:30px}.sw2 small{display:block;font-weight:500}
 @media(max-width:800px){#nav nav{display:none}}
+/* hero: show the whole video, head not hidden under header */
+.hero video{top:68px;height:calc(100% - 68px);left:18%;width:82%;object-fit:contain;object-position:right center}
+.hero .ov{background:linear-gradient(180deg,#12041f 0,rgba(18,4,31,0) 12%),linear-gradient(0deg,#12041f,transparent 26%),radial-gradient(circle at 72% 40%,rgba(255,79,163,.2),transparent 55%),linear-gradient(90deg,rgba(18,4,31,.55),transparent 60%)}
+@media(max-width:800px){.hero video{top:60px;height:60%;left:0;width:100%;object-position:center top;opacity:.85}}
+#nav .sw::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--pink);box-shadow:0 0 10px var(--pink);margin-right:8px}
+/* services: clean glass cards */
+.bento{grid-template-columns:repeat(auto-fit,minmax(250px,1fr));grid-auto-rows:auto;counter-reset:n}
+.sv:nth-child(n){grid-column:auto;grid-row:auto}
+.sv{min-height:240px;justify-content:flex-start;background-image:none;counter-increment:n;color:var(--ink)}
+.sv .ic{position:static;width:78px;height:78px;margin-bottom:18px;display:grid;place-items:center;font-size:38px;border-radius:50%;background:radial-gradient(circle at 30% 28%,#ffd0ea,#ff4fa3 55%,#8f4bff);box-shadow:0 0 30px rgba(255,79,163,.6),inset 0 -6px 12px rgba(80,0,90,.4);filter:none}
+.sv:hover .ic{transform:scale(1.15) rotate(-8deg)}
+.sv span{max-height:none;opacity:1;color:var(--mute);margin-top:6px;line-height:1.5}.sv b{text-shadow:none}
+.sv::after{content:"0" counter(n);position:absolute;right:20px;top:12px;font:800 54px "Barlow Condensed";-webkit-text-stroke:1px rgba(255,79,163,.5);color:transparent}
+.bento{grid-template-columns:repeat(4,1fr)}
+@media(max-width:1000px){.bento{grid-template-columns:repeat(2,1fr)}}@media(max-width:560px){.bento{grid-template-columns:1fr}}
