@@ -7,3 +7,6 @@ Contact form: messages are saved in Redis and appear in Admin -> messages.
 Optional email forwarding: add `RESEND_API_KEY` and `CONTACT_TO` (your email), from resend.com.
 Header video: `public/videos/hero.mp4`. Certificates: `public/certs/`.
 Until Redis is connected the site shows `public/video/content.default.json`.
+Pages: `/` chooser (AI Automation or AI Video Creator), `/video/` this portfolio, `/video/portfolio/` static print version.
+CV: put your PDF at `public/cv/Aruma-Zahid-CV.pdf`.
+Static PDF: edit and rebuild `public/video/Aruma-Zahid-Video-Portfolio.pdf` from `/video/portfolio/` (print to PDF).

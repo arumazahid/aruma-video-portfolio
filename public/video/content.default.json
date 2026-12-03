@@ -63,6 +63,11 @@
    "id": "contact",
    "visible": true,
    "nav": "Contact"
+  },
+  {
+   "id": "download",
+   "visible": true,
+   "nav": "Download"
   }
  ],
  "hero": {
@@ -98,7 +103,7 @@
     "d": "Edit, voice, lip-sync"
    }
   ],
-  "image": ""
+  "image": "/creatives/aruma-character-sheet.webp"
  },
  "skills": [
   {
@@ -429,8 +434,7 @@
   "tiktok": "",
   "text": "Tell me about your idea. I reply fast.",
   "phone": "+92 342 2864114",
-  "location": "Rawalpindi, Pakistan",
-  "whatsapp": "https://wa.me/923422864114"
+  "location": "Rawalpindi, Pakistan"
  },
  "theme": {
   "pink": "#ff4fa3",
@@ -443,5 +447,8 @@
   "automationUrl": "https://aruma-ai-automation.vercel.app/",
   "automationLabel": "AI Automation"
  },
- "v": 3
+ "v": 3,
+ "cv": {
+  "file": "/cv/Aruma-Zahid-CV.pdf"
+ }
 }
