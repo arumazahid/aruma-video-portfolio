@@ -4,7 +4,7 @@
 <body>
 <div id="login" hidden><form id="lf"><h1>Admin ✦</h1><input id="pw" type="password" placeholder="Password" autocomplete="current-password" required><button class="pri">Sign in</button><p id="le"></p></form></div>
 <div id="app" hidden>
-<header><b>Portfolio admin</b><span id="st">Saved</span><span class="sp"></span><button data-w="100%" class="dv on">Desktop</button><button data-w="768px" class="dv">Tablet</button><button data-w="390px" class="dv">Phone</button><a href="/" target="_blank">Open site ↗</a><button id="save" class="pri" disabled>Save &amp; publish</button><button id="out">Log out</button></header>
-<div class="shell"><nav id="tabs"></nav><main id="panel"></main><aside><iframe id="pvf" src="/" title="Preview"></iframe></aside></div>
+<header><b>Portfolio admin</b><span id="st">Saved</span><span class="sp"></span><button data-w="100%" class="dv on">Desktop</button><button data-w="768px" class="dv">Tablet</button><button data-w="390px" class="dv">Phone</button><a href="/" target="_blank">Open site ↗</a><button id="pvb" type="button">Preview</button><button id="save" class="pri" disabled>Save &amp; publish</button><button id="out">Log out</button></header>
+<div class="shell"><nav id="tabs"></nav><main id="panel"></main><aside id="pva"><iframe id="pvf" src="/video/" title="Preview"></iframe></aside><button id="pvx" type="button" aria-label="Close preview">×</button></div>
 </div><div id="toast"></div>
 <script src="admin.js"></script></body></html>
