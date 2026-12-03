@@ -12,7 +12,7 @@
   {
    "id": "hero",
    "visible": true,
-   "nav": ""
+   "nav": "Home"
   },
   {
    "id": "about",
@@ -40,11 +40,6 @@
    "nav": "Videos"
   },
   {
-   "id": "journey",
-   "visible": true,
-   "nav": ""
-  },
-  {
    "id": "education",
    "visible": true,
    "nav": "Education"
@@ -60,17 +55,12 @@
    "nav": "Certificates"
   },
   {
-   "id": "background",
-   "visible": true,
-   "nav": "Background"
-  },
-  {
    "id": "tools",
    "visible": true,
    "nav": "Tools"
   },
   {
-   "id": "footer",
+   "id": "contact",
    "visible": true,
    "nav": "Contact"
   }
@@ -87,7 +77,8 @@
   "title": "Hi, I’m *Aruma* ✨",
   "paras": [
    "I’m an AI video content creator. I manage the full production workflow, from script writing to AI video generation and video editing, to publishing on digital platforms.",
-   "My background in science and teaching gives me a clear, audience-first way of explaining ideas. I create content in English, Urdu and Roman Urdu."
+   "My background in science and teaching gives me a clear, audience-first way of explaining ideas. I create content in English, Urdu and Roman Urdu.",
+   "Teaching, academic advising, affiliate marketing and video editing shaped how I work today: I explain clearly, listen to what a client needs and deliver AI video content with care."
   ],
   "steps": [
    {
@@ -106,7 +97,8 @@
     "t": "Final video",
     "d": "Edit, voice, lip-sync"
    }
-  ]
+  ],
+  "image": ""
  },
  "skills": [
   {
@@ -155,49 +147,49 @@
    "title": "AI Video Ads",
    "text": "Short, sharp ads with AI visuals, voice and music.",
    "icon": "🎬",
-   "image": "https://i.ytimg.com/vi/jO-h1Qr5gT4/hqdefault.jpg"
+   "link": "#shorts"
   },
   {
    "title": "AI Product Videos",
    "text": "Product videos that look premium.",
    "icon": "🛍️",
-   "image": "https://i.ytimg.com/vi/qD9qFvlfSGs/hqdefault.jpg"
+   "link": "#shorts"
   },
   {
    "title": "Explainer Videos",
    "text": "Clear videos that explain an idea fast.",
    "icon": "💡",
-   "image": "https://i.ytimg.com/vi/eF0X86rXZy8/hqdefault.jpg"
+   "link": "#long"
   },
   {
    "title": "Character Animation",
    "text": "AI characters that move and speak.",
    "icon": "🧸",
-   "image": "https://i.ytimg.com/vi/Bw5ekWgb-jg/hqdefault.jpg"
+   "link": "#shorts"
   },
   {
    "title": "Image to Video",
    "text": "Turn still images into moving scenes.",
    "icon": "🖼️",
-   "image": "https://i.ytimg.com/vi/TZ6WDtbKdn8/hqdefault.jpg"
+   "link": "#shorts"
   },
   {
    "title": "Social Media Videos",
    "text": "Vertical videos for Reels and Shorts.",
    "icon": "📱",
-   "image": "https://i.ytimg.com/vi/DVWDikAZRYA/hqdefault.jpg"
+   "link": "#shorts"
   },
   {
    "title": "UGC Style Videos",
    "text": "Natural, creator-style videos.",
    "icon": "🤳",
-   "image": "https://i.ytimg.com/vi/YAYcQaejwws/hqdefault.jpg"
+   "link": "#shorts"
   },
   {
    "title": "Brand Storytelling",
    "text": "A story that makes a brand memorable.",
    "icon": "✨",
-   "image": "https://i.ytimg.com/vi/9ww7pYZ1ubM/hqdefault.jpg"
+   "link": "#long"
   }
  ],
  "categories": [
@@ -294,13 +286,17 @@
    "title": "B.Ed (ICT in Education)",
    "place": "Virtual University of Pakistan",
    "period": "Jan 2025 – Present",
-   "icon": "🎓"
+   "icon": "🎓",
+   "link": "https://www.vu.edu.pk",
+   "linkText": "Virtual University ↗"
   },
   {
    "title": "BS Botany",
    "place": "Poonch University of Rawalakot, AJK",
    "period": "Feb 2020 – Oct 2024",
-   "icon": "🌿"
+   "icon": "🌿",
+   "link": "https://www.upr.edu.pk",
+   "linkText": "University of Poonch ↗"
   }
  ],
  "experience": [
@@ -310,7 +306,9 @@
    "period": "Oct 2026 – Nov 2026",
    "text": "Edited a large number of videos for Leaders Academia, producing content for its courses and digital platforms.",
    "icon": "🎬",
-   "highlight": true
+   "highlight": true,
+   "link": "",
+   "linkText": ""
   },
   {
    "role": "Academic Advisor",
@@ -318,7 +316,9 @@
    "period": "May 2026 – Jul 2026",
    "text": "Developed career guidance programs and supported student counseling.",
    "icon": "🧭",
-   "highlight": false
+   "highlight": false,
+   "link": "",
+   "linkText": ""
   },
   {
    "role": "SSC Coordinator & Part-time Teacher",
@@ -326,7 +326,9 @@
    "period": "Oct 2025 – Mar 2026",
    "text": "Coordinated academic activities, supported student counseling and explained concepts clearly to diverse learners.",
    "icon": "📚",
-   "highlight": false
+   "highlight": false,
+   "link": "",
+   "linkText": ""
   },
   {
    "role": "Affiliate Marketing Specialist",
@@ -334,7 +336,9 @@
    "period": "Feb 2024 – Feb 2025",
    "text": "Applied digital marketing strategies tailored to the UK online market to increase brand visibility.",
    "icon": "📈",
-   "highlight": false
+   "highlight": false,
+   "link": "",
+   "linkText": ""
   }
  ],
  "certificates": [
@@ -344,7 +348,8 @@
    "date": "Feb 2026",
    "text": "Foundations of artificial intelligence.",
    "icon": "🤖",
-   "link": ""
+   "link": "https://www.life-global.org",
+   "image": ""
   },
   {
    "title": "Python Essentials 1",
@@ -352,7 +357,8 @@
    "date": "Jan 2026",
    "text": "Python programming basics.",
    "icon": "🐍",
-   "link": ""
+   "link": "https://www.netacad.com",
+   "image": ""
   },
   {
    "title": "English Language Course",
@@ -360,43 +366,46 @@
    "date": "Aug 2025",
    "text": "English language skills.",
    "icon": "🗣️",
-   "link": ""
+   "link": "https://www.gatech.edu",
+   "image": ""
   }
  ],
- "background": {
-  "title": "My *professional* background",
-  "text": "Teaching, academic advising, affiliate marketing and video editing shaped how I work today: I explain clearly, listen to what a client needs and deliver AI video content with care."
- },
  "tools": [
   {
    "name": "Google Flow",
    "text": "AI video and scene building",
-   "logo": "https://cdn.simpleicons.org/google"
+   "logo": "https://cdn.simpleicons.org/google",
+   "link": "https://labs.google/flow"
   },
   {
    "name": "Claude",
    "text": "Writing, planning and prompts",
-   "logo": "https://cdn.simpleicons.org/claude"
+   "logo": "https://cdn.simpleicons.org/claude",
+   "link": "https://claude.ai"
   },
   {
    "name": "Gemini",
    "text": "Ideas, images and prompts",
-   "logo": "https://cdn.simpleicons.org/googlegemini"
+   "logo": "https://cdn.simpleicons.org/googlegemini",
+   "link": "https://gemini.google.com"
   },
   {
    "name": "Grok",
    "text": "Fast AI answers",
-   "logo": "https://cdn.simpleicons.org/x"
+   "logo": "https://cdn.simpleicons.org/x",
+   "link": "https://grok.com"
   },
   {
    "name": "ElevenLabs",
    "text": "AI voice and voice-over",
-   "logo": "https://cdn.simpleicons.org/elevenlabs"
+   "logo": "https://cdn.simpleicons.org/elevenlabs",
+   "link": "https://elevenlabs.io"
   },
   {
    "name": "Google AI Studio",
    "text": "Testing prompts and models",
-   "logo": "https://cdn.simpleicons.org/google"
+   "logo": "https://cdn.simpleicons.org/google",
+   "link": "https://aistudio.google.com"
   }
  ],
  "contact": {
@@ -411,12 +420,14 @@
  },
  "theme": {
   "pink": "#ff4fa3",
-  "deep": "#8f4bff",
-  "baby": "#12041f",
-  "bubble": "#1d0836"
+  "pu": "#8f4bff",
+  "bl": "#3b82f6",
+  "cy": "#22d3ee",
+  "gr": "#34d399"
  },
  "site": {
   "automationUrl": "https://aruma-ai-automation.vercel.app/",
   "automationLabel": "AI Automation"
- }
+ },
+ "v": 2
 }
