@@ -67,8 +67,8 @@
   "cta1": "See my projects",
   "cta2": "Hire me",
   "video": "/videos/hero.mp4",
-  "posX": 60,
-  "posY": 50,
+  "posX": 42,
+  "posY": 42,
   "mPosX": 57,
   "mPosY": 50,
   "poster": "/videos/hero-poster.jpg"

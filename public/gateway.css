@@ -87,3 +87,19 @@ body.is-open .hint{animation:none;opacity:.9;color:#fff}
   .closed{animation:none;transition:none}.shine{display:none}
   .stage .open,.stage .pg{animation:none!important;transition:none!important}
 }
+
+
+/* Right page: Crisp White + Crimson Red + Metallic Gold + Deep Navy (matching reference book spread) */
+.cover{background:linear-gradient(135deg,#12295a,#06142e 60%,#3b040e);box-shadow:0 0 0 2.5px #f3d06b,0 0 0 6px #06142e,0 40px 80px rgba(0,0,0,.75),0 0 80px rgba(212,162,56,.25)}
+.pg-r{background:radial-gradient(ellipse at 50% 45%,#ffffff 55%,#eef2fa 100%);color:#06142e}
+.pg-r::before{border-color:rgba(212,162,56,.8);z-index:2}
+.rwave-t,.rwave-b{position:absolute;left:0;width:100%;height:90px;pointer-events:none;z-index:0}
+.rwave-t{top:0}.rwave-b{bottom:0}
+.pg-r>*:not(.rwave-t):not(.rwave-b){position:relative;z-index:2}
+.pg-r .who b{color:#06142e}.pg-r .who small{color:#354666}
+.pg-r .who svg{fill:#d4a238}
+.pg-r h2{color:#06142e}
+.pg-r h2 .gold{color:#b80d28;text-shadow:none}
+.pg-r .rib{background:linear-gradient(180deg,#fbe28a,#d4a238,#b3801a);border:1.5px solid #8c600b;color:#1c1204}
+.pg-r .txt{color:#1c2b4a}.pg-r .txt em{color:#b80d28}
+.pg-r .go{background:linear-gradient(120deg,#c9122d,#780414);border-color:#f3d06b;color:#fff}
