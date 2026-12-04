@@ -1,13 +1,13 @@
 @font-face{font-family:Manrope;font-weight:700;src:url(/fonts/manrope-700.woff)}
 @font-face{font-family:Barlow Condensed;font-weight:800;src:url(/fonts/barlow-condensed-800.woff)}
-:root{--pink:#ff4fa3;--pu:#8f4bff;--gold:#e6b94a;--serif:Georgia,"Times New Roman",serif}
+:root{--pink:#c8102e;--pu:#0d2554;--gold:#e6b94a;--serif:Georgia,"Times New Roman",serif}
 *{box-sizing:border-box;margin:0}
 html,body{min-height:100%}
 body{min-height:100vh;display:grid;place-items:center;padding:24px 16px;font-family:Manrope,system-ui,sans-serif;color:#fff;overflow-x:hidden;
-  background:radial-gradient(ellipse at 15% 15%,rgba(255,79,163,.28),transparent 48%),radial-gradient(ellipse at 88% 85%,rgba(143,75,255,.30),transparent 48%),#07030f}
+  background:radial-gradient(ellipse at 15% 15%,rgba(200,16,46,.28),transparent 48%),radial-gradient(ellipse at 88% 85%,rgba(24,59,122,.34),transparent 48%),#050d20}
 #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
 main{position:relative;z-index:2;width:100%;display:flex;flex-direction:column;align-items:center;gap:18px}
-.hint{font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:#d9b8ff;min-height:20px;transition:opacity .5s;animation:pulse 2.2s ease-in-out infinite}
+.hint{font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:#f3d06b;min-height:20px;transition:opacity .5s;animation:pulse 2.2s ease-in-out infinite}
 @keyframes pulse{50%{opacity:.45}}
 
 /* stage holds both states in the same spot */
@@ -17,8 +17,8 @@ main{position:relative;z-index:2;width:100%;display:flex;flex-direction:column;a
 /* closed book */
 .closed{position:relative;height:var(--bh);width:calc(var(--bh)*816/1195);max-width:100%;background:none;border:0;padding:0;cursor:pointer;transform-origin:0 50%;transform-style:preserve-3d;
   animation:bob 5s ease-in-out infinite;transition:transform 1.2s cubic-bezier(.55,0,.3,1),opacity .35s .6s}
-.closed img{backface-visibility:hidden;display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 30px 50px rgba(0,0,0,.65)) drop-shadow(0 0 60px rgba(255,79,163,.28))}
-.closed:hover img,.closed:focus-visible img{filter:drop-shadow(0 30px 50px rgba(0,0,0,.65)) drop-shadow(0 0 70px rgba(255,79,163,.55))}
+.closed img{backface-visibility:hidden;display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 30px 50px rgba(0,0,0,.65)) drop-shadow(0 0 60px rgba(200,16,46,.28))}
+.closed:hover img,.closed:focus-visible img{filter:drop-shadow(0 30px 50px rgba(0,0,0,.65)) drop-shadow(0 0 70px rgba(243,208,107,.55))}
 .closed:focus-visible{outline:3px solid var(--gold);outline-offset:8px;border-radius:10px}
 .shine{position:absolute;inset:6% 2% 4% 12%;overflow:hidden;pointer-events:none;border-radius:6px}
 .shine::after{content:"";position:absolute;top:-10%;bottom:-10%;width:30%;left:-40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-14deg);animation:shine 4.5s 1.2s ease-in-out infinite}
@@ -36,7 +36,7 @@ main{position:relative;z-index:2;width:100%;display:flex;flex-direction:column;a
 .pg{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:clamp(8px,1.6vh,14px);padding:clamp(18px,3vw,34px) clamp(16px,3vw,36px) clamp(18px,3vw,32px);text-decoration:none;color:#fff;overflow:hidden;min-height:min(70vh,640px);transition:filter .4s,transform .4s;transform-origin:50% 50%}
 .pg::before{content:"";position:absolute;inset:7px;border:1px solid rgba(230,185,74,.55);border-radius:8px;pointer-events:none}
 .pg-l{border-radius:12px 0 0 12px;background:radial-gradient(ellipse at 50% 20%,#17336e,transparent 62%),linear-gradient(160deg,#0a1a3f,#050d24)}
-.pg-r{border-radius:0 12px 12px 0;background:radial-gradient(ellipse at 50% 20%,rgba(255,79,163,.45),transparent 62%),linear-gradient(160deg,#2a0f4d,#0b0418);transform-origin:0 50%}
+.pg-r{border-radius:0 12px 12px 0;background:radial-gradient(ellipse at 50% 20%,rgba(200,16,46,.48),transparent 62%),linear-gradient(160deg,#4a0714,#091533);transform-origin:0 50%}
 .pg:hover,.pg:focus-visible{filter:brightness(1.12) saturate(1.1)}
 .pg:focus-visible{outline:3px solid var(--gold);outline-offset:-6px}
 .who{display:flex;flex-direction:column;align-items:center;gap:2px}
@@ -48,14 +48,14 @@ main{position:relative;z-index:2;width:100%;display:flex;flex-direction:column;a
 .art{width:min(86%,300px);height:auto;margin:clamp(2px,1vh,10px) 0}
 h2{font-family:var(--serif);font-weight:700;font-size:clamp(28px,4.6vw,52px);line-height:1.02;letter-spacing:-.01em}
 h2 .gold{color:var(--gold);text-shadow:0 0 22px rgba(230,185,74,.45)}
-.pg-r h2 .gold{color:#ff7fc0;text-shadow:0 0 22px rgba(255,79,163,.55)}
+.pg-r h2 .gold{color:#f3d06b;text-shadow:0 0 22px rgba(243,208,107,.55)}
 .rib{font-family:var(--serif);font-weight:700;font-size:clamp(12px,1.55vw,17px);line-height:1.3;padding:10px clamp(14px,2vw,26px);border-radius:12px;border:1.5px solid var(--gold);background:linear-gradient(180deg,#f0cd6c,#b78a2b);color:#1c1204;box-shadow:0 6px 18px rgba(0,0,0,.4)}
 .rib i{font-weight:700}
 .txt{font-size:clamp(12px,1.3vw,15px);line-height:1.6;color:#dfe8ff;max-width:34ch}
 .txt em{font-style:normal;color:var(--gold);font-weight:700}
-.pg-r .txt{color:#f1e1ff}.pg-r .txt em{color:#ff8ec6}
+.pg-r .txt{color:#f1e1ff}.pg-r .txt em{color:#f3d06b}
 .go{margin-top:auto;display:inline-flex;align-items:center;gap:10px;padding:11px 22px;border-radius:99px;font-weight:700;font-size:14px;border:1.5px solid var(--gold);background:linear-gradient(180deg,#f0cd6c,#b78a2b);color:#1c1204;box-shadow:0 8px 22px rgba(0,0,0,.45);transition:transform .3s,box-shadow .3s}
-.pg-r .go{background:linear-gradient(120deg,var(--pink),var(--pu));border-color:#ffb3d9;color:#fff}
+.pg-r .go{background:linear-gradient(120deg,var(--pink),var(--pu));border-color:#f3d06b;color:#fff}
 .go i{font-style:normal;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:rgba(0,0,0,.2);transition:transform .3s}
 .pg:hover .go{transform:translateY(-3px);box-shadow:0 14px 30px rgba(0,0,0,.55)}.pg:hover .go i{transform:translateX(4px)}
 
