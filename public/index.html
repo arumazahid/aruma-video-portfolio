@@ -2,16 +2,60 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Aruma Zahid | Portfolio</title>
-<meta name="description" content="Aruma Zahid: AI Automation Developer and AI Video Creator. Choose a portfolio.">
+<meta name="description" content="Aruma Zahid: AI Automation Developer and AI Video Creator. Open the book and choose a portfolio.">
 <link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/gateway.css"></head>
 <body><canvas id="fx"></canvas>
 <main>
-<div class="k">ARUMA ZAHID</div>
-<h1>Choose <span>portfolio</span></h1>
-<p class="s">Two sides of my work. Pick one.</p>
-<div class="cards">
-<a class="c c1" id="a-auto" href="https://aruma-ai-automation.vercel.app/"><i>🤖</i><b>AI Automation</b><small>AI agents, n8n and Python</small></a>
-<a class="c c2" id="a-video" href="/video/"><i>🎬</i><b>AI Video Creator</b><small>Ads, characters and stories</small></a>
+<p class="hint" id="hint">Tap the book to open it</p>
+<div class="stage" id="stage" data-state="closed">
+
+  <button class="closed" id="closed" type="button" aria-label="Open the portfolio book">
+    <img src="/book/book-closed.webp" alt="Portfolio book. Written by Aruma Zahid, mentored by Awais Ahmed." width="816" height="1195" fetchpriority="high">
+    <span class="shine" aria-hidden="true"></span>
+  </button>
+
+  <div class="open" id="open" aria-hidden="true">
+    <div class="cover">
+      <div class="pages">
+
+        <a class="pg pg-l" id="a-auto" href="https://aruma-ai-automation.vercel.app/" tabindex="-1">
+          <div class="who"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 1 8l11 5 9-4.5V15h2V8z"/><path d="M5 12.5v4c0 1.4 3.1 3 7 3s7-1.6 7-3v-4l-7 3.2z"/></svg><b>Aruma Zahid</b><small>Mentored by Awais Ahmed</small></div>
+          <svg class="art" viewBox="0 0 200 110" aria-hidden="true">
+            <g fill="none" stroke="#5db4ff" stroke-width="1.6" stroke-linecap="round">
+              <path d="M10 95h38v-22h26M10 80h20M190 95h-40v-30h-22M190 78h-22M100 8v22M70 14l14 16M130 14l-14 16"/>
+            </g>
+            <g fill="#5db4ff"><circle cx="48" cy="73" r="3"/><circle cx="74" cy="73" r="3"/><circle cx="128" cy="65" r="3"/><circle cx="150" cy="95" r="3"/></g>
+            <rect x="72" y="30" width="56" height="56" rx="10" fill="#0d2347" stroke="#7cc4ff" stroke-width="2"/>
+            <text x="100" y="66" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="26" fill="#bfe4ff">AI</text>
+            <g stroke="#e6b94a" stroke-width="3" stroke-linecap="round"><path d="M20 20v16M12 28h16"/><path d="M178 22v14M171 29h14"/></g>
+            <g fill="none" stroke="#e6b94a" stroke-width="2.4"><circle cx="160" cy="48" r="7"/><circle cx="36" cy="52" r="6"/></g>
+          </svg>
+          <h2><span class="gold">AI</span> Automation</h2>
+          <p class="rib">Work Smarter, Not Harder,<br><i>Let’s Grow Your Business.</i></p>
+          <p class="txt">Turn your ideas into intelligent AI solutions that <em>save time</em>, <em>boost productivity</em> and help your business grow.</p>
+          <span class="go">Explore Portfolio <i aria-hidden="true">→</i></span>
+        </a>
+
+        <a class="pg pg-r" id="a-video" href="/video/" tabindex="-1">
+          <div class="who"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 1 8l11 5 9-4.5V15h2V8z"/><path d="M5 12.5v4c0 1.4 3.1 3 7 3s7-1.6 7-3v-4l-7 3.2z"/></svg><b>Aruma Zahid</b><small>Mentored by Awais Ahmed</small></div>
+          <svg class="art" viewBox="0 0 200 110" aria-hidden="true">
+            <defs><linearGradient id="vg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff4fa3"/><stop offset="1" stop-color="#8f4bff"/></linearGradient></defs>
+            <g fill="none" stroke="#ff8ec6" stroke-width="1.6" stroke-linecap="round" opacity=".7"><path d="M8 100h30M162 100h30M8 14h24M168 14h24"/></g>
+            <g transform="rotate(-8 80 40)"><rect x="40" y="26" width="86" height="16" rx="3" fill="#f4eaff"/><path d="M52 26l-8 16h14l8-16zM78 26l-8 16h14l8-16zM104 26l-8 16h14l8-16z" fill="#2a1246"/></g>
+            <rect x="42" y="46" width="84" height="48" rx="5" fill="#1b0b34" stroke="#ff8ec6" stroke-width="2"/>
+            <circle cx="30" cy="80" r="20" fill="#1b0b34" stroke="#c9a6ff" stroke-width="2.5"/><g fill="#c9a6ff"><circle cx="30" cy="80" r="4"/><circle cx="30" cy="68" r="3"/><circle cx="30" cy="92" r="3"/><circle cx="18" cy="80" r="3"/><circle cx="42" cy="80" r="3"/></g>
+            <rect x="96" y="52" width="58" height="40" rx="11" fill="url(#vg)"/><path d="M118 62v20l18-10z" fill="#fff"/>
+            <rect x="150" y="46" width="42" height="34" rx="6" fill="#120826" stroke="#ff8ec6" stroke-width="2"/><circle cx="171" cy="63" r="10" fill="none" stroke="#ff8ec6" stroke-width="2.4"/><circle cx="171" cy="63" r="4" fill="#ff8ec6"/>
+          </svg>
+          <h2><span class="gold">AI</span> Video Creator</h2>
+          <p class="rib">Your Brand Deserves to Be Seen,<br><i>Not Scrolled Past.</i></p>
+          <p class="txt">I turn your ideas into engaging visual stories that capture attention and make your brand <em>unforgettable</em>.</p>
+          <span class="go">Explore Portfolio <i aria-hidden="true">→</i></span>
+        </a>
+
+      </div>
+    </div>
+  </div>
 </div>
 </main>
 <script src="/gateway.js"></script></body></html>

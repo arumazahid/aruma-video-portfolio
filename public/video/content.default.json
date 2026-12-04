@@ -353,14 +353,6 @@
  ],
  "certificates": [
   {
-   "title": "Internship Completion Letter: AI Automation",
-   "issuer": "Leaders Academia",
-   "date": "01 – 31 Oct 2026",
-   "text": "One-month AI Automation internship: delivered sessions, explained concepts and guided students.",
-   "image": "/certs/internship-letter.webp",
-   "link": ""
-  },
-  {
    "title": "AI Automation",
    "issuer": "Leaders Academia",
    "date": "Aug 2026",
@@ -482,55 +474,25 @@
  },
  "creatives": [
   {
-   "title": "AI Automation Course Poster",
+   "title": "Talking Head: Course Promotion (thumbnail)",
+   "image": "/thumbs/learn-professional-skills.webp",
+   "visible": true
+  },
+  {
+   "title": "Story of Prophet Nuh (A.S.) (thumbnail)",
+   "image": "/thumbs/story-of-prophet-nuh.webp",
+   "visible": true
+  },
+  {
+   "title": "AI Automation Course Banner",
    "image": "/creatives/ai-automation-course-poster.webp",
    "visible": true
   },
   {
-   "title": "Aira TikTok Intro",
-   "image": "/creatives/aira-tiktok-intro.webp",
-   "visible": true
-  },
-  {
-   "title": "Aira Avatar",
-   "image": "/creatives/aira-avatar.webp",
-   "visible": true
-  },
-  {
-   "title": "Mother’s Monster Poster",
+   "title": "Mother’s Monster (movie thumbnail)",
    "image": "/creatives/mothers-monster-poster.webp",
-   "visible": true
-  },
-  {
-   "title": "Aruma Character Sheet",
-   "image": "/creatives/aruma-character-sheet.webp",
-   "visible": true
-  },
-  {
-   "title": "Arav Character Sheet",
-   "image": "/creatives/arav-character-sheet.webp",
-   "visible": true
-  },
-  {
-   "title": "Gulsher Character Sheet",
-   "image": "/creatives/gulsher-character-sheet.webp",
-   "visible": true
-  },
-  {
-   "title": "Mira (Human) Character Sheet",
-   "image": "/creatives/mira-human-character-sheet.webp",
-   "visible": true
-  },
-  {
-   "title": "Mira (Dragon) Character Sheet",
-   "image": "/creatives/mira-dragon-character-sheet.webp",
-   "visible": true
-  },
-  {
-   "title": "Shadow Monsters Character Sheet",
-   "image": "/creatives/shadow-monsters-character-sheet.webp",
    "visible": true
   }
  ],
- "rev": 2
+ "rev": 3
 }
