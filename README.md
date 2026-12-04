@@ -10,3 +10,6 @@ Until Redis is connected the site shows `public/video/content.default.json`.
 Pages: `/` chooser (AI Automation or AI Video Creator), `/video/` this portfolio, `/video/portfolio/` static print version.
 CV: put your PDF at `public/cv/Aruma-Zahid-CV.pdf`.
 Static PDF: edit and rebuild `public/video/Aruma-Zahid-Video-Portfolio.pdf` from `/video/portfolio/` (print to PDF).
+
+Header video position: Admin -> hero -> drag the video inside the Desktop / Phone frame, then Save & publish.
+Footer: one light footer (CV buttons are inside it). Old content saved in Redis is upgraded once automatically (public/video/migrate.js) and shows 'Unsaved changes' in admin until you press Save & publish.

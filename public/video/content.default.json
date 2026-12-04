@@ -58,11 +58,6 @@
    "id": "contact",
    "visible": true,
    "nav": "Contact"
-  },
-  {
-   "id": "download",
-   "visible": true,
-   "nav": "Download"
   }
  ],
  "hero": {
@@ -71,7 +66,12 @@
   "sub": "I turn concepts into compelling visual narratives: script writing, AI video generation, editing and publishing.",
   "cta1": "See my projects",
   "cta2": "Hire me",
-  "video": "/videos/hero.mp4"
+  "video": "/videos/hero.mp4",
+  "posX": 60,
+  "posY": 50,
+  "mPosX": 57,
+  "mPosY": 50,
+  "poster": "/videos/hero-poster.jpg"
  },
  "about": {
   "title": "Hi, I’m *Aruma*",
@@ -314,11 +314,11 @@
    "role": "AI Automation Intern & Video Editor",
    "org": "Leaders Academia (by Hassan Nisar)",
    "period": "Oct 2026 – Nov 2026",
-   "text": "Edited a large number of videos for Leaders Academia, producing content for its courses and digital platforms.",
+   "text": "Completed a one-month AI Automation internship (1–31 Oct 2026): delivered sessions, explained concepts and guided students. Also edited a large number of course videos for the academy.",
    "icon": "🎬",
    "highlight": true,
-   "link": "",
-   "linkText": ""
+   "link": "/certs/internship-letter.webp",
+   "linkText": "Internship letter ↗"
   },
   {
    "role": "Academic Advisor",
@@ -352,6 +352,30 @@
   }
  ],
  "certificates": [
+  {
+   "title": "Internship Completion Letter: AI Automation",
+   "issuer": "Leaders Academia",
+   "date": "01 – 31 Oct 2026",
+   "text": "One-month AI Automation internship: delivered sessions, explained concepts and guided students.",
+   "image": "/certs/internship-letter.webp",
+   "link": ""
+  },
+  {
+   "title": "AI Automation",
+   "issuer": "Leaders Academia",
+   "date": "Aug 2026",
+   "text": "Certificate of completion, ID LAHN840041.",
+   "image": "/certs/leaders-ai-automation.webp",
+   "link": ""
+  },
+  {
+   "title": "AI for Beginners",
+   "issuer": "HP LIFE · HP Foundation",
+   "date": "2026",
+   "text": "Online course: key AI concepts, why data matters, and the ethics of AI.",
+   "image": "/certs/hp-life-ai-beginners.webp",
+   "link": ""
+  },
   {
    "title": "Python Essentials 1",
    "issuer": "Cisco Networking Academy",
@@ -507,5 +531,6 @@
    "image": "/creatives/shadow-monsters-character-sheet.webp",
    "visible": true
   }
- ]
+ ],
+ "rev": 2
 }

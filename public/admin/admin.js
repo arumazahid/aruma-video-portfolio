@@ -27,10 +27,35 @@ function arr(a,label){
   bar.appendChild(btn('↑',function(){if(i){a.splice(i-1,0,a.splice(i,1)[0]);mark();draw()}}));bar.appendChild(btn('↓',function(){if(i<a.length-1){a.splice(i+1,0,a.splice(i,1)[0]);mark();draw()}}));bar.appendChild(btn('✕',function(){if(confirm('Delete this item?')){a.splice(i,1);mark();draw()}}));it.appendChild(bar);
   for(var k in x)it.appendChild(field(x,k));list.appendChild(it)})}
  draw();box.appendChild(btn('+ Add',function(){var t=a.length?a[a.length-1]:'';a.push(typeof t==='object'?blank(t):'');mark();draw()}));return box}
-function panel(){var p=$('panel');p.innerHTML='';p.appendChild(el('h2','',tab));var v=D[tab];if(Array.isArray(v))p.appendChild(arr(v,tab));else for(var k in v)p.appendChild(field(v,k))}
+
+function clamp(n){return Math.max(0,Math.min(100,Math.round(n*10)/10))}
+function heroPicker(){
+ var h=D.hero,def={posX:60,posY:50,mPosX:57,mPosY:50};for(var k in def)if(typeof h[k]!=='number')h[k]=def[k];
+ var w=el('div','it hp'),row=el('div','hprow');
+ w.appendChild(el('b','','Header video position'));
+ w.appendChild(el('p','hpn','Drag the video inside the frame (left/right and up/down) to choose what shows. Desktop frame is for laptop/PC, Phone frame is for mobile. Then press Save & publish.'));
+ var live=function(){var f=$('pvf');if(f.contentWindow)f.contentWindow.postMessage({type:'heropos',v:{posX:h.posX,posY:h.posY,mPosX:h.mPosX,mPosY:h.mPosY}},location.origin)};
+ [['Desktop','posX','posY','hpd'],['Phone','mPosX','mPosY','hpm']].forEach(function(c){
+  var X=c[1],Y=c[2],box=el('div','hpb'),fr=el('div','hpf '+c[3]),v=document.createElement('video'),st=null;
+  box.appendChild(el('div','hpl',c[0]));
+  v.muted=true;v.defaultMuted=true;v.loop=true;v.autoplay=true;v.playsInline=true;v.setAttribute('muted','');v.poster=h.poster||'/videos/hero-poster.jpg';v.src=h.video||'/videos/hero.mp4';
+  var ro=el('div','hpo','');
+  function ap(){v.style.objectPosition=h[X]+'% '+h[Y]+'%';ro.textContent='Left-right '+h[X]+'%  ·  Up-down '+h[Y]+'%';sx.value=h[X];sy.value=h[Y]}
+  fr.appendChild(v);fr.appendChild(el('span','hph','↔ drag'));
+  var sx=el('input'),sy=el('input');sx.type=sy.type='range';sx.min=sy.min=0;sx.max=sy.max=100;sx.step=sy.step=1;
+  sx.oninput=function(){h[X]=+sx.value;ap();live();mark()};sy.oninput=function(){h[Y]=+sy.value;ap();live();mark()};
+  fr.onpointerdown=function(e){st={x:e.clientX,y:e.clientY,px:h[X],py:h[Y]};try{fr.setPointerCapture(e.pointerId)}catch(_){}fr.classList.add('dg');e.preventDefault()};
+  fr.onpointermove=function(e){if(!st)return;var r=fr.getBoundingClientRect(),vw=v.videoWidth||1280,vh=v.videoHeight||720,s=Math.max(r.width/vw,r.height/vh),ox=vw*s-r.width,oy=vh*s-r.height;if(ox>1)h[X]=clamp(st.px-(e.clientX-st.x)/ox*100);if(oy>1)h[Y]=clamp(st.py-(e.clientY-st.y)/oy*100);ap();live()};
+  var end=function(){if(st){st=null;fr.classList.remove('dg');mark()}};fr.onpointerup=end;fr.onpointercancel=end;
+  box.appendChild(fr);box.appendChild(ro);
+  var l1=el('label','','Left ← → Right'),l2=el('label','','Up ↑ ↓ Down');box.appendChild(l1);box.appendChild(sx);box.appendChild(l2);box.appendChild(sy);
+  box.appendChild(btn('Reset',function(){h[X]=def[X];h[Y]=def[Y];ap();live();mark()}));
+  ap();row.appendChild(box)});
+ w.appendChild(row);return w}
+function panel(){var p=$('panel');p.innerHTML='';p.appendChild(el('h2','',tab));var v=D[tab];if(tab==='hero')p.appendChild(heroPicker());if(Array.isArray(v))p.appendChild(arr(v,tab));else for(var k in v)p.appendChild(field(v,k))}
 function inbox(){var p=$('panel');p.innerHTML='';p.appendChild(el('h2','','messages'));api('/api/messages').then(function(r){return r.json()}).then(function(j){var a=j.items||[];if(!a.length)p.appendChild(el('p','','No messages yet.'));a.forEach(function(raw){var m;try{m=JSON.parse(raw)}catch(e){return}var it=el('div','it'),b=el('div','bar');b.appendChild(el('b','',m.n+' <'+m.e+'>'));b.appendChild(btn('Delete',function(){api('/api/messages',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({del:raw})}).then(inbox)}));it.appendChild(b);it.appendChild(el('div','',new Date(m.t).toLocaleString()));it.appendChild(el('p','',m.m));p.appendChild(it)})})}
 function tabs(){var t=$('tabs');t.innerHTML='';Object.keys(D).filter(function(k){return D[k]&&typeof D[k]==='object'}).forEach(function(k){var b=btn(k,function(){tab=k;tabs();panel()});if(k===tab)b.className='on';t.appendChild(b)});var mb=btn('messages',function(){tab='';tabs();inbox()});if(!tab)mb.className='on';t.appendChild(mb)}
-function start(){Promise.all([fetch('/video/content.default.json').then(function(r){return r.json()}),api('/api/content?x='+Date.now()).then(function(r){return r.ok?r.json():null}).catch(function(){return null})]).then(function(r){D=r[1]&&r[1].v===3?r[1]:r[0];if(!D||typeof D!=='object')throw 0;$('login').hidden=true;$('app').hidden=false;tab=D[tab]!==undefined?tab:Object.keys(D)[0];tabs();panel()}).catch(function(){$('login').hidden=false;$('le').textContent='Could not load the content. Refresh and try again.'})}
+function start(){Promise.all([fetch('/video/content.default.json').then(function(r){return r.json()}),api('/api/content?x='+Date.now()).then(function(r){return r.ok?r.json():null}).catch(function(){return null})]).then(function(r){D=r[1]&&r[1].v===3?r[1]:r[0];if(!D||typeof D!=='object')throw 0;var rev0=D.rev;if(window.arumaMigrate)D=window.arumaMigrate(D,r[0]);var migrated=D.rev!==rev0;$('login').hidden=true;$('app').hidden=false;tab=D[tab]!==undefined?tab:Object.keys(D)[0];tabs();panel();if(migrated)mark()}).catch(function(){$('login').hidden=false;$('le').textContent='Could not load the content. Refresh and try again.'})}
 $('lf').onsubmit=function(e){e.preventDefault();$('le').textContent='Signing in…';api('/api/login',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({password:$('pw').value})}).then(function(r){return r.json().catch(function(){throw new Error('NOAPI')})}).then(function(j){if(j.ok){$('le').textContent='';start()}else $('le').textContent=j.error||'Wrong password'}).catch(function(){$('le').textContent='Server not reachable. In Vercel check that the api folder deployed and ADMIN_PASSWORD is set, then Redeploy.'})};
 $('save').onclick=function(){$('save').disabled=true;api('/api/content',{method:'PUT',headers:{'content-type':'application/json'},body:JSON.stringify(D)}).then(function(r){return r.json()}).then(function(j){if(j.ok){dirty=false;$('st').textContent='Published ✓';toast('Published')}else{$('save').disabled=false;toast(j.error||'Save failed')}})};
 $('out').onclick=function(){api('/api/logout',{method:'POST'}).then(function(){location.reload()})};
