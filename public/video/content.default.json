@@ -458,11 +458,11 @@
   "location": "Rawalpindi, Pakistan"
  },
  "theme": {
-  "pink": "#c8102e",
-  "pu": "#0d2554",
-  "bl": "#183b7a",
-  "cy": "#e0b145",
-  "gr": "#d4a238"
+  "pink": "#a60c22",
+  "pu": "#06142e",
+  "bl": "#0d2554",
+  "cy": "#d4a238",
+  "gr": "#b8861e"
  },
  "site": {
   "automationUrl": "https://aruma-ai-automation.vercel.app/",
