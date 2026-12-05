@@ -13,3 +13,5 @@ Static PDF: edit and rebuild `public/video/Aruma-Zahid-Video-Portfolio.pdf` from
 
 Header video position: Admin -> hero -> drag the video inside the Desktop / Phone frame, then Save & publish.
 Footer: one light footer (CV buttons are inside it). Old content saved in Redis is upgraded once automatically (public/video/migrate.js) and shows 'Unsaved changes' in admin until you press Save & publish.
+
+Theme: navy, crimson, gold and white (colors are CSS variables at the top of public/video/video.css). Services graphic, My Work books, circle videos and compact footer are built in public/video/video.js. The old pink theme setting in admin no longer changes colors.
