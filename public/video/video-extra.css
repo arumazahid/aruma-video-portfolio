@@ -65,3 +65,19 @@ h2 em,.big em{background-size:220% 100%;animation:shm 6s linear infinite}
 .hero .bt{display:flex;flex-wrap:wrap;align-items:center;gap:12px}.hero .bt .btn{margin:0}
 .ftl a{text-transform:none;letter-spacing:0;font-weight:500}
 .ftz{border-top:0}
+
+/* hero v2 */
+@font-face{font-family:"Playfair Display";font-weight:700;font-style:normal;font-display:swap;src:url(/fonts/playfair-700.woff2) format("woff2")}
+@font-face{font-family:"Playfair Display";font-weight:700;font-style:italic;font-display:swap;src:url(/fonts/playfair-700-italic.woff2) format("woff2")}
+.hero h1.hh{font:700 clamp(36px,5.2vw,74px)/1.08 "Playfair Display",Georgia,"Times New Roman",serif;text-transform:none;letter-spacing:-.01em;color:#fff;max-width:660px;margin:16px 0 24px;animation:fd 1s .5s both}
+.hero h1.hh em{font-style:italic;color:#c8921a}
+.chips{display:flex;flex-wrap:wrap;gap:10px;list-style:none;padding:0;margin:0 0 30px;max-width:560px;animation:fd 1s 1s both}
+.chips li{padding:8px 16px;border-radius:99px;border:1px solid rgba(200,146,26,.75);background:rgba(18,40,94,.6);color:#fff;font-weight:600;font-size:14px}
+.hero .bt{gap:22px}.hero .bt .btn{padding:16px 34px;font-size:17px}
+.hlk{color:#fff;font-weight:700;text-decoration:none;border-bottom:2px solid #c8921a;padding-bottom:2px}
+.av{display:flex;align-items:center;gap:10px;margin-top:20px;color:#d9e1f5;font-size:14px;font-weight:600;animation:fd 1s 2s both}
+.av i{width:10px;height:10px;border-radius:50%;background:#c8921a;animation:avp 2s ease-out infinite}
+@keyframes avp{0%{box-shadow:0 0 0 0 rgba(200,146,26,.6)}100%{box-shadow:0 0 0 12px rgba(200,146,26,0)}}
+@media(max-width:900px){.chips li{font-size:13px;padding:7px 13px}.hero h1.hh{max-width:100%}}
+.hero .kick{text-transform:uppercase}
+@media(max-width:900px){.hov{background:linear-gradient(0deg,rgba(10,26,69,.96) 0,rgba(10,26,69,.86) 58%,rgba(10,26,69,.4) 86%),linear-gradient(180deg,rgba(10,26,69,.6),transparent 22%)}.hlk{text-shadow:0 1px 8px rgba(10,26,69,.9)}}
